@@ -62,11 +62,11 @@ The gaps identified in Sections 2–3 translate directly into functional require
 
 ## References and Empirical Data Sources
 
-1. **Week 2 — Compression Survival Report:** C2PA manifest survival tested across 8 Meta platform pipeline configurations (Facebook feed, Instagram feed, Instagram Stories, WhatsApp image message, Threads post, and cross-platform re-shares). Result: 0/8 pipelines preserved JUMBF metadata or maintained valid hard-bound hashes. See [`compression_survival_report.md`](../month_1/compression_survival_report.md).
+1. **Week 2 — Compression Survival Report:** C2PA manifest survival tested across 8 Meta platform pipeline configurations (Facebook feed, Instagram feed, Instagram Stories, WhatsApp image message standard/HD, plus 3 baseline controls). Result: 0/8 Meta pipelines preserved JUMBF metadata or maintained valid hard-bound hashes. See [`c2pa_survival_tests.md`](./c2pa_survival_tests.md) and [`compression_survival_report.json`](./test_results/compression_survival_report.json).
 
-2. **Week 3 — Text Watermark Robustness Results:** SynthID-Text z-scores measured across six transformation classes (verbatim copy-paste, synonym substitution, sentence reordering, summarisation, translation, full paraphrase) at token lengths \(T \in \{25, 50, 100, 200, 500\}\). Detection threshold set at \(z = 3\). See [`text_robustness_results.md`](../month_1/text_robustness_results.md).
+2. **Week 3 — Text Watermark Robustness Results:** SynthID-Text analogue z-scores measured across 13 experimental conditions (human control, watermarked source, verbatim, character typos, word substitution, caption truncation, severe truncation, paraphrase, EN→DE/ES translation, emoji noise, other-LM rewrite, full shuffle). Detection threshold set at \(z = 3.0\). See [`perturbation_analysis.md`](./perturbation_analysis.md) and [`text_watermark_robustness.json`](./test_results/text_watermark_robustness.json).
 
-3. **Week 3 — Entropy Analysis Results:** Token-level entropy distributions for watermarked vs. unwatermarked text across three LLM providers, demonstrating the entropy–detectability dependency \(z \propto \sqrt{T \cdot \bar{H}}\). See [`entropy_analysis.md`](../month_1/entropy_analysis.md).
+3. **Week 3 — Entropy Analysis Results:** Token-level entropy distributions across four benchmark text genres (creative prose, factual report, Python code, social media caption), demonstrating the entropy–detectability dependency \(z \propto \sqrt{T \cdot \bar{H}}\). See [`synthid_text_analysis.md`](./synthid_text_analysis.md) and [`entropy_analysis.json`](./test_results/entropy_analysis.json).
 
 4. **EU AI Act — Article 50:** Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024, Art. 50 ("Transparency obligations for providers and deployers of certain AI systems").
 

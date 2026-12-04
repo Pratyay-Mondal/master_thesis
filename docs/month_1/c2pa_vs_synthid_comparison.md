@@ -54,39 +54,39 @@ The following table presents a dimension-by-dimension comparison of C2PA hard-bo
 
 ### 3.1 C2PA Resilience Against Meta Pipeline Simulations
 
-The following table summarises the empirical results from the Week 2 C2PA stress-testing campaign. Each row represents a simulated Meta content delivery pipeline applied to a C2PA-signed JPEG test asset.
+The following table summarises the empirical results from the Week 2 C2PA stress-testing campaign across simulated Meta content delivery pipelines applied to the C2PA-signed JPEG test asset (`signed_test_image.jpg`):
 
 | Pipeline Simulation | Result | Failure Layer |
 |---|---|---|
 | No transform (original signed file) | ✅ `VALID` | — |
 | Recompress at JPEG Q95 (no resize) | ❌ `NO_MANIFEST` | JUMBF superbox destroyed by re-encoding; hash mismatch on residual bytes |
-| Metadata strip only (`exiftool -all=`) | ❌ `NO_MANIFEST` | JUMBF stored in APP11 marker segment, removed with all non-essential metadata |
-| Facebook Feed: Q71 + resize 2048px | ❌ `NO_MANIFEST` | Recompression destroys JUMBF; resize invalidates any surviving hash binding |
-| Instagram Feed: Q75 + resize 1080px | ❌ `NO_MANIFEST` | Same dual failure: metadata loss + hash invalidation |
-| Instagram Story: Q70 + resize 1080×1920 | ❌ `NO_MANIFEST` | Aggressive recompression and aspect-ratio-specific resize destroy all provenance |
-| WhatsApp Standard: Q55 + resize 1600px | ❌ `NO_MANIFEST` | Most aggressive quality factor; client-side re-encoding before E2E encryption |
-| WhatsApp HD: Q70 + resize 2560px | ❌ `NO_MANIFEST` | Higher quality ceiling but still re-encodes; JUMBF not preserved |
+| Metadata strip only (Q100 re-save) | ❌ `NO_MANIFEST` | JUMBF stored in APP11 marker segment, removed with all non-essential metadata |
+| Facebook Feed: Q85 / Q71 + resize 2048px | ❌ `NO_MANIFEST` | Recompression destroys JUMBF; resize invalidates any surviving hash binding |
+| Instagram Feed: Q80 / WebP Q75 + resize 1080px | ❌ `NO_MANIFEST` | Same dual failure: metadata loss + hash invalidation |
+| Instagram Story: Q75 + resize 1080×1920 | ❌ `NO_MANIFEST` | Aggressive recompression and aspect-ratio-specific resize destroy all provenance |
+| WhatsApp Standard: Q60 + resize 1600px | ❌ `NO_MANIFEST` | Most aggressive quality factor; client-side re-encoding before E2E encryption |
+| WhatsApp HD: Q75 + resize 2560px | ❌ `NO_MANIFEST` | Higher quality ceiling but still re-encodes; JUMBF not preserved |
 
 **Summary:** C2PA hard-bound provenance exhibits a 0% survival rate across all eight Meta pipeline simulations. The failure is architectural — not parametric — because any byte-level modification to the image file invalidates the SHA-256 hash binding. Even the mildest transformation (metadata stripping alone) destroys the manifest entirely.
 
 ### 3.2 SynthID-Text Resilience Against Social Media Transformations
 
-The following table summarises the empirical results from the Week 3 SynthID-Text watermark stress-testing campaign. Each row represents a social-media-relevant transformation applied to a watermarked text sample, with the resulting z-score and detection classification.
+The following table summarises the empirical results from the Week 3 text watermark stress-testing campaign (`text_watermark_robustness.json`):
 
 | Transformation | z-Score | Detected? | Classification |
 |---|---|---|---|
-| Verbatim (no modification) | 13.59 | ✅ Yes | Watermarked |
-| Character substitution (homoglyphs, typos) | 11.56 | ✅ Yes | Watermarked |
-| Word substitution (synonym replacement) | 10.72 | ✅ Yes | Watermarked |
-| Caption truncation (first 50 tokens) | 5.68 | ✅ Yes | Watermarked |
-| Moderate paraphrase (sentence-level rewrite) | 8.33 | ✅ Yes | Watermarked |
-| Emoji noise (random emoji insertion) | 10.14 | ✅ Yes | Watermarked |
-| Translation to German | −1.24 | ❌ No | Not detected |
-| Translation to Spanish | 2.83 | ❌ No | Below threshold |
-| Other-LM rewrite (non-watermarking model) | 0.99 | ❌ No | Not detected |
-| Full token shuffle (word-order randomisation) | 1.61 | ❌ No | Not detected |
+| Verbatim (no modification) | +13.59 | ✅ Yes | Watermarked |
+| Character substitution (6% keyboard typos) | +7.78 | ✅ Yes | Watermarked |
+| Word substitution (12% synonym replacement) | +11.61 | ✅ Yes | Watermarked |
+| Caption truncation (first 50 words, T=55) | +6.34 | ✅ Yes | Watermarked |
+| Moderate paraphrase (~40% rewrite, T=255) | +6.70 | ✅ Yes | Watermarked |
+| Emoji & hashtag noise (T=277) | +13.04 | ✅ Yes | Watermarked |
+| Translation to German | −1.24 | ❌ No | Not detected (Erased) |
+| Translation to Spanish | +2.83 | ❌ No | Below threshold (Miss) |
+| Other-LM rewrite (different sampler) | +0.99 | ❌ No | Not detected (Erased) |
+| Full token shuffle (word-order randomisation) | +1.61 | ❌ No | Not detected (Erased) |
 
-**Summary:** SynthID-Text exhibits strong resilience (6/10 transformations survived) against surface-level perturbations — character and word substitution, truncation, moderate paraphrase, and emoji noise — all of which preserve a sufficient proportion of the original token sequence. However, the watermark is categorically destroyed by any transformation that replaces the token sequence wholesale: translation to another language, rewriting by a different language model, or randomisation of token order. The detection boundary lies at approximately \(z > 3\) (\(p < 0.0013\)), and the translation results (\(z = -1.24\), \(z = 2.83\)) demonstrate that cross-lingual robustness is not merely weak but effectively absent.
+**Summary:** The statistical watermark exhibits strong resilience against surface-level perturbations — verbatim copy-paste, character and word substitution, caption truncation on long text, moderate paraphrase, and emoji noise — all of which preserve a sufficient proportion of the original context-aligned token sequence. However, the watermark is categorically destroyed by any transformation that replaces the token sequence wholesale: translation to another language, rewriting by a different language model, or randomisation of token order. The detection boundary lies at \(z > 3.00\) (\(p < 0.00135\)), and the translation results (\(z = -1.24\), \(z = +2.83\)) demonstrate that cross-lingual robustness is absent.
 
 ---
 
@@ -119,7 +119,7 @@ The regulatory implication of this complementarity analysis is significant. Arti
 
 **Source data files:**
 
-- C2PA stress-test results: `experiments/c2pa_stress_test/` (Week 2)
-- SynthID-Text stress-test results: `experiments/synthid_text_stress_test/` (Week 3)
+- C2PA stress-test results: [`docs/month_1/test_results/compression_survival_report.json`](./test_results/compression_survival_report.json) (Week 2)
+- SynthID-Text stress-test results: [`docs/month_1/test_results/text_watermark_robustness.json`](./test_results/text_watermark_robustness.json) (Week 3)
 - C2PA technical specification: C2PA Technical Specification v2.1 (c2pa.org)
 - SynthID-Text methodology: Dathathri et al., "Scalable Watermarking for Identifying Large Language Model Outputs" (Nature, 2024)

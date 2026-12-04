@@ -32,7 +32,7 @@
 - **Visuals:** Flowchart showing methodological triangulation across Legal Doctrinal Analysis, Software Engineering, and Empirical Field Auditing.
 - **Key Talking Points:**
   - **RQ1 (Technical Feasibility):** Can client-side browser extensions verify multimodal AI provenance in real time without sacrificing browser performance or violating GDPR data minimization?
-  - **RQ2 (Empirical Reality):** To what extent do current platform pipelines (Facebook, Instagram, WhatsApp) preserve or destroy technical provenance signals in the wild?
+  - **RQ2 (Empirical Reality):** To what extent do current Meta ecosystem pipelines—expanding from Facebook alone to Instagram and WhatsApp Web—preserve or destroy technical provenance signals in the wild?
   - **RQ3 (Policy Synthesis):** How must Article 50 statutory terms be operationalized into concrete technical standards and regulatory compliance frameworks?
 
 ---
@@ -41,7 +41,7 @@
 - **Visuals:** Diagram of Article 50's tripartite architecture:
   - Art. 50(2): AI Providers (Machine-readable marking & watermarking).
   - Art. 50(4): Deployers & Platforms (Conspicuous disclosure of deepfakes & synthetic text).
-  - Art. 50(5): European AI Office & Codes of Practice (Enforcement milestones: Dec 2, 2026 / Feb 2, 2027).
+  - Art. 50(5) & 2026 Milestones: June 2026 Code of Practice (Section 1: Providers; Section 2: Deployers), 20 July 2026 Guidelines `C(2026) 5054 final`, 2 August 2026 general application, and 2 December 2026 transitional deadline (`Regulation (EU) 2026/1744`).
 - **Key Talking Points:**
   - Recitals 131–134 emphasize fundamental rights (EU Charter Arts. 8, 11, 38).
   - The legal-technical translation challenge: Defining "state of the art", "technically feasible", and "appropriate machine-readable format".
@@ -54,7 +54,7 @@
   - Generative Statistical Watermarking (SynthID-Text, green/red token partitioning, $z$-score hypothesis testing).
 - **Key Talking Points:**
   - The Ingestion Fragility of C2PA: Header-bound metadata is destroyed whenever an image is re-encoded or compressed.
-  - The Statistical Dead Zone of SynthID: In short text spans ($T < 50$ tokens) or low-entropy text ($H_2 < 3.0$ bits), statistical power collapses, producing unacceptable false positive rates.
+  - The Statistical Dead Zone of SynthID: In short text spans ($T < 50$ tokens) or low-entropy text (bigram $H_2 < 4.5$ bits / conditional $H_{\text{cond}} < 1.9$ bits/char), statistical power collapses, producing unacceptable false positive rates.
 
 ---
 
@@ -134,7 +134,7 @@
   - **Platforms / Deployers (Art. 50(4)):** CDN metadata preservation (passing through JUMBF boxes) + automated enforcement gates replacing voluntary toggles.
   - **End-Users & Auditors (Art. 50(5)):** Institutional recognition of client-side browser extensions as independent compliance watchdogs.
 - **Key Talking Points:**
-  - Guidance for the EU AI Office Code of Practice ahead of the Dec 2, 2026 and Feb 2, 2027 statutory deadlines.
+  - Operationalizing the June 2026 Code of Practice, 20 July 2026 Commission Guidelines (`C(2026) 5054 final`), 2 August 2026 Article 50 enforcement, and the 2 December 2026 `Regulation (EU) 2026/1744` legacy transitional deadline.
 
 ---
 

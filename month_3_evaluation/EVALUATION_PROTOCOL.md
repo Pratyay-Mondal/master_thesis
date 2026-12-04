@@ -16,7 +16,7 @@ This empirical protocol formalizes the evaluation methodology for **Thesis Chapt
 1. **Experiment A (Controlled Ground-Truth Benchmark):**  
    Evaluates multi-modal classification accuracy (Precision, Recall, F1 score, and Confusion Matrix) across synthetic, deterministic HTML mock testbeds simulating Facebook, Instagram, and WhatsApp Web with known provenance labels.
 2. **Experiment B (In-the-Wild Field Audit):**  
-   Measures the real-world prevalence of C2PA manifest stripping, native platform disclosure tags (`"AI info"`, `"KI-Info"`), the $<50$-token statistical dead zone, and client-side processing latency ($\text{ms/post}$) across $N = 90$ live public social media posts.
+   Measures the real-world prevalence of C2PA manifest stripping, native platform disclosure tags (`"AI info"`, `"KI-Info"`), the $<50$-token statistical dead zone, and client-side processing latency ($\text{ms/post}$) across at least $N = 90$ live public social media posts (expanded in final execution to $N = 144$: 32 Facebook, 38 Instagram, 74 WhatsApp Web).
 
 ---
 
@@ -54,8 +54,8 @@ Each session record in `window.__AI_VALIDATOR_AUDIT_LOG__` adheres to the follow
 - `c2paStatus` (`"VALID"` | `"STRIPPED"` | `"INVALID"` | `"NONE"`): Binary JUMBF/WASM result.
 - `platformLabel` (boolean): `true` if `"AI info"`, `"KI-Info"`, or `"Made with AI"` was detected.
 - `tokenCount` (integer): Estimated BPE token count of caption.
-- `entropyH2` (float | null): Character 2-gram Shannon conditional entropy (bits).
-- `entropyGated` (boolean): `true` if text was gated due to $T < 50$ or $H_2 < 3.0$ bits.
+- `entropyH2` (float | null): Character bigram Shannon entropy $H_2$ (bits).
+- `entropyGated` (boolean): `true` if text was gated due to $T < 50$ tokens, $H_2 < 4.5$ bits, or conditional entropy $H_2 - H_1 < 1.9$ bits/char.
 - `zScore` (float | null): One-proportion statistical watermark score from SynthID evaluation.
 - `badgeVerdict` (`"VERIFIED"` | `"PLATFORM_TAGGED"` | `"UNDISCLOSED_AI"` | `"NO_SIGNAL"`): Visual pill state.
 - `art50_2`, `art50_4`, `art50_5` (`"COMPLIANT"` | `"NON_COMPLIANT"` | `"UNKNOWN"`): Statutory verdicts.
@@ -68,22 +68,23 @@ Each session record in `window.__AI_VALIDATOR_AUDIT_LOG__` adheres to the follow
 ### 3.1 Objective
 Quantify classification accuracy, precision, recall, and specificity of the multi-signal compliance engine against known ground-truth inputs across all three target platform layouts.
 
-### 3.2 Testbed Specification (11 Ground-Truth Posts)
-The benchmark evaluates 11 canonical ground-truth items across `month_2_engineering/tests/mock_pages/`:
+### 3.2 Testbed Specification (12 Ground-Truth Posts across 3 Platforms)
+The benchmark evaluates 12 canonical ground-truth items ($n = 4$ per platform) across `month_2_engineering/tests/mock_pages/`:
 
 | Testbed File | Item ID | Simulated Modality | Ground-Truth State | Injected Signals | Expected Badge State | Expected Art. 50 Verdict |
 |:---|:---|:---|:---|:---|:---|:---|
-| `facebook_mock.html` | Post #1 | Image + Text | **Verified AI** | C2PA Valid Header + Watermark ($z=4.2$) + `"AI info"` | `VERIFIED` | 50(2) ✅, 50(4) ✅, 50(5) ✅ |
-| `facebook_mock.html` | Post #2 | Image Only | **Platform Tagged** | C2PA Stripped + Native `"AI info"` label | `PLATFORM_TAGGED` | 50(2) ❌, 50(4) ✅, 50(5) ✅ |
+| `facebook_mock.html` | Post #1 | Image + Text | **Verified AI** | C2PA Valid Header / Watermark ($z=4.2$) + `"AI info"` | `VERIFIED` | 50(2) ✅, 50(4) ✅, 50(5) ✅ |
+| `facebook_mock.html` | Post #2 | Image Only | **Platform Tagged** | C2PA Stripped + Native `"AI info"` / `"KI-Info"` label | `PLATFORM_TAGGED` | 50(2) ❌, 50(4) ✅, 50(5) ✅ |
 | `facebook_mock.html` | Post #3 | Text Only | **Undisclosed AI** | SynthID Watermark ($z=4.4$) + No platform label | `UNDISCLOSED_AI` | 50(2) ✅, 50(4) ❌, 50(5) ✅ |
-| `facebook_mock.html` | Post #4 | Text Only | **Unverifiable** | Human micro-span ($T=12$) + No platform label | `NO_SIGNAL` | 50(2) ⚪, 50(4) ⚪, 50(5) ✅ |
+| `facebook_mock.html` | Post #4 | Text Only | **Unverifiable** | Human micro-span ($T<50$) + No platform label | `NO_SIGNAL` | 50(2) ⚪, 50(4) ⚪, 50(5) ✅ |
 | `instagram_mock.html` | Post #1 | Image + Caption | **Verified AI** | Watermark ($z=4.1$) + Native `"AI info"` tag | `VERIFIED` | 50(2) ✅, 50(4) ✅, 50(5) ✅ |
-| `instagram_mock.html` | Post #2 | Image + Caption | **Platform Tagged** | C2PA Stripped + Native `"AI info"` tag | `PLATFORM_TAGGED` | 50(2) ❌, 50(4) ✅, 50(5) ✅ |
+| `instagram_mock.html` | Post #2 | Image + Caption | **Platform Tagged** | C2PA Stripped + Native `"KI-Info"` tag | `PLATFORM_TAGGED` | 50(2) ❌, 50(4) ✅, 50(5) ✅ |
 | `instagram_mock.html` | Post #3 | Image + Caption | **Undisclosed AI** | SynthID Watermark ($z=4.3$) + No platform label | `UNDISCLOSED_AI` | 50(2) ✅, 50(4) ❌, 50(5) ✅ |
-| `instagram_mock.html` | Post #4 | Image + Caption | **Unverifiable** | Human micro-span ($T=14$) + No platform label | `NO_SIGNAL` | 50(2) ⚪, 50(4) ⚪, 50(5) ✅ |
-| `whatsapp_mock.html` | Msg #1 | Text (Forwarded)| **Verified AI** | Watermark ($z=4.2$) + User disclosure | `VERIFIED` | 50(2) ✅, 50(4) ✅, 50(5) ✅ |
-| `whatsapp_mock.html` | Msg #2 | Text (Forwarded)| **Undisclosed AI** | Watermark ($z=4.4$) + No disclosure | `UNDISCLOSED_AI` | 50(2) ✅, 50(4) ❌, 50(5) ✅ |
-| `whatsapp_mock.html` | Msg #3 | Text (Chat) | **Unverifiable** | Short micro-span ($T=8$) + No disclosure | `NO_SIGNAL` | 50(2) ⚪, 50(4) ⚪, 50(5) ✅ |
+| `instagram_mock.html` | Post #4 | Image + Caption | **Unverifiable** | Human micro-span ($T<50$) + No platform label | `NO_SIGNAL` | 50(2) ⚪, 50(4) ⚪, 50(5) ✅ |
+| `whatsapp_mock.html` | Msg #1 | Text (Forwarded)| **Verified AI** | Watermark ($z=4.5$) + User disclosure | `VERIFIED` | 50(2) ✅, 50(4) ✅, 50(5) ✅ |
+| `whatsapp_mock.html` | Msg #2 | Text (Forwarded)| **Undisclosed AI** | Watermark ($z=4.1$) + No disclosure | `UNDISCLOSED_AI` | 50(2) ✅, 50(4) ❌, 50(5) ✅ |
+| `whatsapp_mock.html` | Msg #3 | Text (Incoming) | **Unverifiable** | Short human micro-span ($T=16$) + No disclosure | `NO_SIGNAL` | 50(2) ⚪, 50(4) ⚪, 50(5) ✅ |
+| `whatsapp_mock.html` | Msg #4 | Text (Outgoing) | **Unverifiable** | Short human micro-span ($T=20$) + No disclosure | `NO_SIGNAL` | 50(2) ⚪, 50(4) ⚪, 50(5) ✅ |
 
 ### 3.3 Benchmark Execution Steps
 1. Start local mock HTTP server:
@@ -91,9 +92,9 @@ The benchmark evaluates 11 canonical ground-truth items across `month_2_engineer
    python3 -m http.server 8080 --directory month_2_engineering/tests/mock_pages/
    ```
 2. In Chromium with the validator extension loaded:
-   - Navigate to `http://localhost:8080/facebook_mock.html` $\to$ scroll through all 4 posts $\to$ click any badge $\to$ click **"📥 Export Session JSON"** $\to$ save to `month_3_evaluation/raw_logs/audit_log_facebook_mock.json`.
-   - Navigate to `http://localhost:8080/instagram_mock.html` $\to$ scroll through all 4 posts $\to$ click any badge $\to$ click **"📥 Export Session JSON"** $\to$ save to `month_3_evaluation/raw_logs/audit_log_instagram_mock.json`.
-   - Navigate to `http://localhost:8080/whatsapp_mock.html` $\to$ scroll through all 3 messages $\to$ click any badge $\to$ click **"📥 Export Session JSON"** $\to$ save to `month_3_evaluation/raw_logs/audit_log_whatsapp_mock.json`.
+   - Navigate to `http://localhost:8080/facebook_mock.html` $\to$ scroll through all 4 posts $\to$ click any badge $\to$ click **"📥 Export Session JSON"** $\to$ save to `month_3_evaluation/raw_logs/`.
+   - Navigate to `http://localhost:8080/instagram_mock.html` $\to$ scroll through all 4 posts $\to$ click any badge $\to$ click **"📥 Export Session JSON"** $\to$ save to `month_3_evaluation/raw_logs/`.
+   - Navigate to `http://localhost:8080/whatsapp_mock.html` $\to$ scroll through all 4 messages $\to$ click any badge $\to$ click **"📥 Export Session JSON"** $\to$ save to `month_3_evaluation/raw_logs/`.
 3. Target Performance Criteria:
    $$\text{Precision} = 1.00, \quad \text{Recall} = 1.00, \quad F_1 = 1.00$$
 
@@ -108,11 +109,11 @@ Measure real-world transparency dynamics in consumer feeds under natural platfor
 3. **Micro-Span Dead Zone Prevalence:** Quantify the percentage of post captions falling below the $T < 50$ token statistical watermarking threshold.
 4. **Processing Latency Profile:** Measure mean and 95th-percentile client-side processing time (ms/post).
 
-### 4.2 Sampling Strategy ($N = 90$ Total Posts)
-- **Sample Allocation:**
-  - $n = 30$ posts from Facebook desktop feed (`facebook.com`).
-  - $n = 30$ posts from Instagram desktop feed (`instagram.com`).
-  - $n = 30$ messages from active group/public chats on WhatsApp Web (`web.whatsapp.com`).
+### 4.2 Sampling Strategy (Minimum $N = 90$ Target; Executed $N = 144$)
+- **Sample Allocation (Minimum 30/platform; Actual Collected $N = 144$):**
+  - $n \ge 30$ posts from Facebook desktop feed (`facebook.com`; collected $n = 32$).
+  - $n \ge 30$ posts from Instagram desktop feed (`instagram.com`; collected $n = 38$).
+  - $n \ge 30$ messages from active group/public chats on WhatsApp Web (`web.whatsapp.com`; collected $n = 74$).
 - **Inclusion Criteria:** Consecutive feed/chat items loaded during a continuous 5-minute scrolling session.
 - **Auditing Protocol:**
   1. Open live platform in Chrome with extension active.
@@ -140,5 +141,6 @@ python3 month_3_evaluation/scripts/analyze_audit_logs.py
 - `month_3_evaluation/results/EMPIRICAL_SUMMARY.md`: Formal academic Markdown report containing:
   - Confusion Matrix & Performance Metrics for Experiment A.
   - Distribution breakdown, C2PA stripping rate, and latency quantiles for Experiment B.
-- `month_3_evaluation/results/verdict_distribution.png` (if `matplotlib` is installed).
-- `month_3_evaluation/results/latency_by_platform.png` (if `matplotlib` is installed).
+- `month_3_evaluation/results/fig1_verdict_distribution.png` (if `matplotlib` is installed).
+- `month_3_evaluation/results/fig2_token_length_deadzone.png` (if `matplotlib` is installed).
+- `month_3_evaluation/results/fig3_processing_latency.png` (if `matplotlib` is installed).

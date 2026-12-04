@@ -119,16 +119,16 @@ The test suite [`docs/month_1/scripts/compression_stress_test.py`](file:///Users
 | Pipeline ID | Platform Simulation | Transcoding & Downscaling Applied | Input Bytes | Output Bytes | Byte $\Delta$ | C2PA Manifest | C2PA Signature |
 |:---|:---|:---|:---:|:---:|:---:|:---:|:---|
 | `CTRL-01` | Passthrough Control | No transformations applied | $1,506,131$ | $1,506,131$ | $0.0\%$ | ✅ Present | `VALID_SIGNATURE` |
-| `CTRL-02` | Baseline Re-encode | Pillow standard re-save ($Q=95$) | $1,506,131$ | $1,108,189$ | $-26.4\%$ | ❌ Stripped | `NO_MANIFEST` |
-| `CTRL-03` | Metadata Strip | Explicit strip of EXIF/XMP/JUMBF | $1,506,131$ | $1,313,293$ | $-12.8\%$ | ❌ Stripped | `NO_MANIFEST` |
+| `CTRL-02` | Baseline Re-encode | Pillow standard re-save ($Q=95$) | $1,506,131$ | $1,108,819$ | $-26.4\%$ | ❌ Stripped | `NO_MANIFEST` |
+| `CTRL-03` | Metadata Strip | Explicit strip of EXIF/XMP/JUMBF ($Q=100$) | $1,506,131$ | $1,698,702$ | $+12.8\%$ | ❌ Stripped | `NO_MANIFEST` |
 | `FB-01` | Facebook Feed (High) | Clamp $2048\text{px}$, strip, JPEG $Q=85$ | $1,506,131$ | $459,323$ | $-69.5\%$ | ❌ Stripped | `NO_MANIFEST` |
-| `FB-02` | Facebook Feed (Low) | Clamp $2048\text{px}$, strip, JPEG $Q=71$ | $1,506,131$ | $353,246$ | $-76.5\%$ | ❌ Stripped | `NO_MANIFEST` |
-| `FB-03` | Facebook Feed (WebP)| Clamp $2048\text{px}$, strip, WebP $Q=75$ | $1,506,131$ | $87,412$ | $-94.2\%$ | ❌ Stripped | `NO_MANIFEST` |
-| `IG-01` | Instagram Feed (JPEG)| Clamp $1080\text{px}$, strip, JPEG $Q=80$ | $1,506,131$ | $144,382$ | $-90.4\%$ | ❌ Stripped | `NO_MANIFEST` |
-| `IG-02` | Instagram Story | 9:16 re-frame, strip, JPEG $Q=70$ | $1,506,131$ | $225,918$ | $-85.0\%$ | ❌ Stripped | `NO_MANIFEST` |
-| `IG-03` | Instagram Feed (WebP)| Clamp $1080\text{px}$, strip, WebP $Q=75$ | $1,506,131$ | $21,084$ | $-98.6\%$ | ❌ Stripped | `NO_MANIFEST` |
-| `WA-01` | WhatsApp Standard | Client downscale $1600\text{px}$, JPEG $Q=60$ | $1,506,131$ | $216,884$ | $-85.6\%$ | ❌ Stripped | `NO_MANIFEST` |
-| `WA-02` | WhatsApp HD | Client downscale $2560\text{px}$, JPEG $Q=75$ | $1,506,131$ | $543,718$ | $-63.9\%$ | ❌ Stripped | `NO_MANIFEST` |
+| `FB-02` | Facebook Feed (Low) | Clamp $2048\text{px}$, strip, JPEG $Q=71$ | $1,506,131$ | $353,339$ | $-76.5\%$ | ❌ Stripped | `NO_MANIFEST` |
+| `FB-03` | Facebook Feed (WebP)| Clamp $2048\text{px}$, strip, WebP $Q=80$ | $1,506,131$ | $87,976$ | $-94.2\%$ | ❌ Stripped | `NO_MANIFEST` |
+| `IG-01` | Instagram Feed (JPEG)| Clamp $1080\text{px}$, strip, JPEG $Q=80$ | $1,506,131$ | $145,099$ | $-90.4\%$ | ❌ Stripped | `NO_MANIFEST` |
+| `IG-02` | Instagram Story | 9:16 re-frame, strip, JPEG $Q=75$ | $1,506,131$ | $225,349$ | $-85.0\%$ | ❌ Stripped | `NO_MANIFEST` |
+| `IG-03` | Instagram Feed (WebP)| Clamp $1080\text{px}$, strip, WebP $Q=75$ | $1,506,131$ | $21,242$ | $-98.6\%$ | ❌ Stripped | `NO_MANIFEST` |
+| `WA-01` | WhatsApp Standard | Client downscale $1600\text{px}$, JPEG $Q=60$ | $1,506,131$ | $216,554$ | $-85.6\%$ | ❌ Stripped | `NO_MANIFEST` |
+| `WA-02` | WhatsApp HD | Client downscale $2560\text{px}$, JPEG $Q=75$ | $1,506,131$ | $543,840$ | $-63.9\%$ | ❌ Stripped | `NO_MANIFEST` |
 
 ### 3.4 Key Empirical Findings & Failure Taxonomy
 1. **$0.0\%$ Survival Rate in the Wild:** Across all 8 Meta platform pipeline simulations (`FB-01` to `WA-02`), C2PA survival was exactly **0 out of 8 ($0.0\%$)**.

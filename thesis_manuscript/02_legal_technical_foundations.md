@@ -10,7 +10,11 @@
 - **Article 50(4a) — Deployer Audiovisual Disclosure:** Mandatory disclosure of synthetic image, audio, or video deepfakes; interaction with intermediary platform tags (*"AI info"*, *"KI-Info"*, *"Made with AI"*).
 - **Article 50(4b) — Deployer Text Disclosure & The Editorial Exemption Paradox:** Public-interest synthetic text disclosure vs. human editorial review exemption; light human editing simultaneously extinguishes legal duty and erodes statistical watermarks ($z < 3.0$).
 - **Article 50(5) — First-Exposure Presentation Mandate:** Clear, distinguishable, accessible presentation at first interaction.
-- **Enforcement Milestones:** December 2, 2026 Code of Practice target and February 2, 2027 statutory enforcement.
+- **Enacted 2026 Governance & Enforcement Timeline:**
+  - **June 2026:** EU AI Office *Code of Practice on Transparency of AI-Generated Content* (`@eu_code_of_practice_transparency_2026`: Section 1: Providers; Section 2: Deployers).
+  - **20 July 2026:** European Commission *Guidelines on the implementation of the transparency obligations under Article 50 of Regulation (EU) 2024/1689* (`C(2026) 5054 final`, `@ec_guidelines_art50_2026`).
+  - **2 August 2026:** General date of application of Article 50 transparency obligations and national/EU enforcement powers.
+  - **2 December 2026:** Transitional deadline under the *Digital Omnibus on AI* (`Regulation (EU) 2026/1744`, `@eu_digital_omnibus_2026`) for providers of generative AI systems placed on the market before 2 August 2026 to comply with Article 50(2) machine-readable marking.
 
 ## 2.2 Cryptographic Container Provenance: C2PA v2.1 & JUMBF
 - **Architecture:** Coalition for Content Provenance and Authenticity (C2PA) v2.1; ISO/IEC 19566-5 JUMBF boxes (`APP11` markers `0xFF 0xEB` in JPEG; `caBX` chunks in PNG/WebP).

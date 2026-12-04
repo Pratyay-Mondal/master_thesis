@@ -16,7 +16,7 @@
   - **Macro Precision:** $1.0000$, **Macro Recall:** $1.0000$, **Macro $F_1$:** $1.0000$ across all four classes (`VERIFIED`: 3 TP, `PLATFORM_TAGGED`: 2 TP, `UNDISCLOSED_AI`: 3 TP, `NO_SIGNAL`: 4 TP; 0 FP, 0 FN).
 
 ## 4.3 Experiment B: In-the-Wild Meta Ecosystem Field Audit ($N = 144$)
-- **Sample Allocation:** $N = 144$ live posts/messages audited across Facebook ($n = 32$), Instagram ($n = 38$), and WhatsApp Web ($n = 74$).
+- **Sample Allocation & Cross-Platform Rationale:** $N = 144$ live posts/messages audited across **Facebook** ($n = 32$), **Instagram** ($n = 38$), and **WhatsApp Web** ($n = 74$). Expanding beyond Facebook alone enables empirical comparison between server-side shared CDN re-encoding with native disclosure UI (Facebook/Instagram) and an end-to-end encrypted messaging architecture with client-side pre-transmission media compression (WhatsApp Web).
 - **Provenance & Compliance Breakdown (Insert Table 4.2 from `EMPIRICAL_SUMMARY.md` §3.1–3.2):**
   - **Facebook ($n = 32$):** $0.0\%$ C2PA Valid, $100.0\%$ C2PA None (text/non-image), $0.0\%$ Platform Disclosure, $37.5\%$ ($12/32$) $<50$-token dead zone, mean latency $115.78\text{ ms}$ ($p_{95} = 188\text{ ms}$).
   - **Instagram ($n = 38$):** $100.0\%$ ($38/38$) C2PA Stripped, $0.0\%$ C2PA Valid, $0.0\%$ Platform Disclosure, $100.0\%$ ($38/38$) $<50$-token dead zone, mean latency $17.47\text{ ms}$ ($p_{95} = 41\text{ ms}$).

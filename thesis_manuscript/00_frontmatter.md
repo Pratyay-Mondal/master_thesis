@@ -16,7 +16,7 @@
 - **Author:** Pratyay Mondal
 - **Primary Supervisor:** Prof. Dr. Markus Oermann
 - **Secondary Supervisor:** Prof. Dr. Ivan Yamshchikov
-- **Submission Date:** [TBD — 2027]
+- **Submission Date:** 07 April 2027 *(Official THWS Registration: 07 October 2026)*
 - **License:** Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
 
 ---
@@ -29,7 +29,7 @@
 >
 > This thesis investigates the technical and legal feasibility of bridging this gap at the point of consumption. First, controlled stress tests demonstrate that C2PA v2.1 cryptographic container manifests suffer a $0/8$ ($0.0\%$) survival rate across simulated Meta CDN pipelines, while statistical text watermarking (SynthID-Text / Kirchenbauer green-list) collapses below detection thresholds ($z < 3.0$) on short captions and cross-lingual translations across a 13-perturbation robustness battery. Second, we engineer the **AI Transparency & Provenance Validator**, a privacy-preserving Manifest V3 Chrome extension implementing binary JUMBF pre-scanning (`FR-01`), sub-50-token and Shannon conditional entropy gating (`FR-02`), deterministic Article 50 compliance logic (`FR-03`), and an isolated Shadow DOM progressive-disclosure UI (`FR-04`), verified by 75/75 passing unit tests.
 >
-> Empirical evaluation across a controlled ground-truth benchmark ($N = 12$, Macro $F_1 = 1.0000$) and an in-the-wild field audit of $N = 144$ live posts/messages across Facebook ($n = 32$), Instagram ($n = 38$), and WhatsApp Web ($n = 74$) reveals $100.0\%$ C2PA stripping across all $46/46$ audited media images, $0.0\%$ native platform AI disclosures, and a $75.69\%$ ($109/144$) prevalence of captions falling into the $<50$-token watermarking dead zone, all audited at a real-time mean latency of $50.86\text{ ms}$ (median $6.0\text{ ms}$, $p_{95} = 187.0\text{ ms}$). Finally, we synthesize these findings into a tripartite legal-technical advisory framework for AI providers, Very Large Online Platforms (VLOPs), and independent client-side auditors ahead of the December 2, 2026 and February 2, 2027 EU AI Act milestones.
+> Empirical evaluation across a controlled ground-truth benchmark ($N = 12$, Macro $F_1 = 1.0000$) and an in-the-wild field audit of $N = 144$ live posts/messages across Facebook ($n = 32$), Instagram ($n = 38$), and WhatsApp Web ($n = 74$) reveals $100.0\%$ C2PA stripping across all $46/46$ audited media images, $0.0\%$ native platform AI disclosures, and a $75.69\%$ ($109/144$) prevalence of captions falling into the $<50$-token watermarking dead zone, all audited at a real-time mean latency of $50.86\text{ ms}$ (median $6.0\text{ ms}$, $p_{95} = 187.0\text{ ms}$). Finally, we synthesize these findings into a tripartite legal-technical advisory framework for AI providers, Very Large Online Platforms (VLOPs), and independent client-side auditors framed around the enacted **June 2026** *Code of Practice on Transparency of AI-Generated Content*, the **20 July 2026** Commission Guidelines (`C(2026) 5054 final`), the **2 August 2026** general application of Article 50, and the **2 December 2026** transitional deadline under the *Digital Omnibus on AI* (`Regulation (EU) 2026/1744`).
 
 ---
 
@@ -65,11 +65,11 @@
 - **Table 2.1:** Meta Pipeline C2PA Compression Stress Test Results (`CTRL-01` to `WA-02`, 0/8 survival)
 - **Table 2.2:** SynthID-Text Robustness Battery Across 13 Social Media Transformations
 - **Table 2.3:** Legal-Technical Cross-Walk Matrix (EU AI Act Art. 50 vs. C2PA & SynthID-Text)
-- **Table 3.1:** Unit Test Suite Verification Matrix (75/75 passing across 12 suites)
+- **Table 3.1:** Unit Test Suite Verification Matrix (75/75 passing across 15 suites in 5 unit test files)
 - **Table 4.1:** Experiment A Controlled Ground-Truth Confusion Matrix ($N = 12$, Macro $F_1 = 1.0000$)
 - **Table 4.2:** Experiment B In-the-Wild Meta Ecosystem Provenance & Compliance Breakdown ($N = 144$)
 - **Table 4.3:** Experiment B Caption Token Length & Client-Side Latency Quantiles
-- **Table 5.1:** Regulatory Implementation Timeline & Standardization Roadmap (Q2 2026 – Q3 2027)
+- **Table 5.1:** Enacted 2026 Regulatory Timeline & Post-2026 Standardization Roadmap
 
 ---
 

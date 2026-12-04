@@ -121,9 +121,11 @@ month_2_engineering/
 ├── package.json                   # Node.js test environment & runner
 ├── README.md                      # Quick-start documentation
 ├── month_2_engineering_plan.md    # Architectural specification
-├── c2pa_wasm/                     # C2PA Rust-WebAssembly binaries & wrapper
-│   ├── c2pa.wasm
-│   └── c2pa_wasm.js
+├── vite.config.js                 # Optional bundler configuration
+├── c2pa_wasm/                     # C2PA Rust-WebAssembly crate source
+│   ├── Cargo.toml
+│   └── src/
+│       └── lib.rs
 ├── public/                        # Extension icon assets (16, 48, 128px)
 ├── src/
 │   ├── background/
@@ -237,10 +239,9 @@ Social media platforms wrap caption text in deeply nested virtual DOM structures
 #### Length & Shannon Entropy Gating (`text_analyzer.js`)
 To protect against false-negative accusations on micro-spans ($T < 50$), the analyzer evaluates:
 1. **BPE Token Estimation:** Estimates tokens via word-punctuation heuristic ($T \approx \text{words} \times 1.3$). If $T < 50$, auditing short-circuits immediately with status `INSUFFICIENT_LENGTH`.
-2. **Conditional Character Entropy ($H_2$):** Repetitive emoji spam (e.g., *"🚀🚀🚀"*) exhibits low conditional entropy. The engine computes:
-   $$H(c_1, c_2) = -\sum_{c_1, c_2} p(c_1, c_2) \log_2 p(c_1, c_2)$$
-   $$H_2 = H(c_1, c_2) - H(c_1)$$
-   Spans with $H_2 < 3.0\text{ bits}$ are flagged as `LOW_ENTROPY`, preventing wasteful API dispatches.
+2. **Bigram & Conditional Character Entropy ($H_2, H_{\text{cond}}$):** Repetitive emoji spam (e.g., *"🚀🚀🚀"*) or deterministic syntax exhibits collapsed entropy. The engine computes:
+   $$H_2 = H(c_1, c_2) = -\sum_{c_1, c_2} p(c_1, c_2) \log_2 p(c_1, c_2), \qquad H_{\text{cond}} = H_2 - H_1$$
+   Spans with $H_2 < 4.5\text{ bits}$ or $H_{\text{cond}} < 1.9\text{ bits/char}$ are flagged as `LOW_ENTROPY`, preventing wasteful API dispatches.
 
 #### GDPR Data Minimization Gateway (`background.js`)
 Under GDPR Article 5(1)(c) (*Data Minimisation*), sending browsing context or user metadata to external verification APIs is prohibited. The background service worker acts as a strict privacy proxy:
@@ -362,17 +363,17 @@ Total Tests: 75 | Passed: 75 (100%) | Failed: 0 | Duration: 235ms
 ```
 
 ### 4.2 Multi-State Mock Evaluation Pages
-Three standalone HTML evaluation pages in `tests/mock_pages/` deterministically demonstrate all four Article 50 states without relying on live network access:
+Three standalone HTML evaluation pages in `tests/mock_pages/` ($N = 12$ ground-truth items total, $n = 4$ per platform) deterministically demonstrate all four Article 50 states without relying on live network access:
 
-1. **`facebook_mock.html`:** Simulates Facebook's desktop feed (`div[role="article"]`).
-2. **`instagram_mock.html`:** Simulates Instagram's desktop feed (`article`, `<header>`, `.caption-username`).
-3. **`whatsapp_mock.html`:** Simulates WhatsApp Web's chat view (`div.message-in`, `div.message-out`).
+1. **`facebook_mock.html`:** Simulates Facebook's desktop feed (`div[role="article"]`, 4 posts).
+2. **`instagram_mock.html`:** Simulates Instagram's desktop feed (`article`, `<header>`, `.caption-username`, 4 posts).
+3. **`whatsapp_mock.html`:** Simulates WhatsApp Web's chat view (`div.message-in`, `div.message-out`, 4 messages: forwarded verified AI, forwarded undisclosed AI, incoming short human message, and outgoing short human reply).
 
 #### Controlled Test Scenarios Demonstrating the 4 Article 50 States:
-- **Post A (`🟢 Verified AI`):** Watermarked long AI caption ($>60$ tokens, $z > 4.0$) + explicit platform label (`"AI info"`). Demonstrates full compliance across Art. 50(2), 50(4), and 50(5).
-- **Post B (`🟡 Platform Tagged`):** Meta CDN-stripped image (`c2paStatus: STRIPPED`) + platform disclosure label. Demonstrates the *Platform Ingestion Trap*: Art. 50(2) `NON_COMPLIANT`, Art. 50(4) `COMPLIANT`.
-- **Post C (`🔴 Undisclosed AI`):** Watermarked AI text ($z > 4.0$) with zero disclosure labels. Demonstrates an undisclosed deepfake / synthetic post: Art. 50(2) `COMPLIANT`, Art. 50(4) `NON_COMPLIANT`.
-- **Post D (`⚪ Unverifiable`):** Short human micro-span ($12$ tokens, $T < 50$). Demonstrates graceful length-gating: Art. 50(2) and Art. 50(4) `UNKNOWN`.
+- **Post A / Msg #1 (`🟢 Verified AI`):** Watermarked long AI caption ($>60$ tokens, $z > 4.0$) + explicit platform label (`"AI info"`). Demonstrates full compliance across Art. 50(2), 50(4), and 50(5).
+- **Post B (`🟡 Platform Tagged`, FB & IG):** Meta CDN-stripped image (`c2paStatus: STRIPPED`) + platform disclosure label (`"KI-Info"`). Demonstrates the *Platform Ingestion Trap*: Art. 50(2) `NON_COMPLIANT`, Art. 50(4) `COMPLIANT`.
+- **Post C / Msg #2 (`🔴 Undisclosed AI`):** Watermarked AI text ($z > 4.0$) with zero disclosure labels. Demonstrates an undisclosed deepfake / synthetic post: Art. 50(2) `COMPLIANT`, Art. 50(4) `NON_COMPLIANT`.
+- **Post D / Msg #3 & #4 (`⚪ Unverifiable`):** Short human micro-spans ($T < 50$). Demonstrates graceful length-gating: Art. 50(2) and Art. 50(4) `UNKNOWN`.
 
 ---
 

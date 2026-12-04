@@ -84,7 +84,7 @@ Platforms currently satisfy Article 50(4) by providing voluntary self-labeling t
 ### 2.3 The Micro-Span Blind Spot (Article 50(2) vs. Information-Theoretic Bounds)
 Recital 133 of the EU AI Act recognizes that watermarking obligations must account for "the specificities and limitations of the different types of content." Our empirical data provides the first quantitative proof of this limitation in consumer feeds: $75.69\%$ of social media captions contain fewer than 50 tokens (median 16 on Instagram, 26 on WhatsApp Web).
 
-*Policy Synthesis:* Standard statistical watermarking (such as SynthID-Text) experiences mathematical failure in short text spans because token entropy $H_2$ is insufficient to compute statistically significant $z$-scores ($z > 3.0$). Regulators must not penalize providers or deployers for failing to detect micro-spans, and audit interfaces must display an explicit `⚪ Unverifiable` epistemic state to avoid misleading the public with false "Human" or "Authentic" claims.
+*Policy Synthesis:* Standard statistical watermarking (such as SynthID-Text) experiences mathematical failure in short text spans or low-entropy text ($T < 50$ tokens, $H_2 < 4.5$ bits, or $H_{\text{cond}} < 1.9$ bits/char) because insufficient statistical mass exists to compute significant $z$-scores ($z > 3.0$). Regulators must not penalize providers or deployers for failing to detect micro-spans, and audit interfaces must display an explicit `⚪ Unverifiable` epistemic state to avoid misleading the public with false "Human" or "Authentic" claims.
 
 ---
 
@@ -95,7 +95,7 @@ Full operational details and regulatory timelines are codified in [`month_4_thes
 1. **For AI Providers (Article 50(2)):**
    - **Mandatory Dual-Layer Architecture:** Embed both cryptographic container assertions (C2PA) and generative statistical watermarks (SynthID / distortion-free watermarking) into all synthetic outputs.
    - **Standardized Public Verification Endpoints:** Expose zero-knowledge verification APIs allowing downstream auditors to verify statistical watermarks without exposing private seed keys or compromising user privacy (`NFR-01`).
-   - **Alignment with Code of Practice Milestones:** Prepare for the European AI Office's final Code of Practice deadline on **December 2, 2026** and full statutory enforcement on **February 2, 2027**.
+   - **Alignment with 2026 Regulatory Milestones:** Operationalize technical marking and verification endpoints to align with the **June 2026 EU AI Office Code of Practice on Transparency of AI-Generated Content** (Section 1: Providers; Section 2: Deployers), the **20 July 2026 Commission Guidelines** (`C(2026) 5054 final`), the **2 August 2026** general application of Article 50, and the **2 December 2026** transitional deadline under the *Digital Omnibus on AI* (`Regulation (EU) 2026/1744`) for legacy generative AI systems placed on the market before 2 August 2026 to comply with Article 50(2).
 
 2. **For Social Media Platforms & Deployers (Article 50(4)):**
    - **Preservation of Provenance Boxes:** Reconfigure CDN ingestion and transcoding software to pass through ISO/IEC 19566-5 JUMBF metadata boxes during image compression.
@@ -116,12 +116,12 @@ This master index provides a single, unified reference table mapping all code mo
 |:---|:---|:---|:---|:---:|
 | **Chapter 1** (Introduction) | `docs/month_1/` | `MONTH_1_DOCUMENTATION.md` (§1)<br>`MONTH_3_DOCUMENTATION.md` (§1) | Problem formulation, RQs 1–3, Scope & Methodology | D-1.1 |
 | **Chapter 2** (Legal & SOTA) | `docs/month_1/art50_compliance_matrix.md`<br>`docs/month_1/legal_technical_crosswalk.md` | `MONTH_1_DOCUMENTATION.md` (§2, §3, §4)<br>`docs/month_1/c2pa_vs_synthid_comparison.md` | Art. 50 statutory matrix, C2PA JUMBF specs, SynthID $z$-score formulation | D-1.2, D-1.3, D-1.4, D-1.5 |
-| **Chapter 3** (Architecture) | `month_2_engineering/manifest.json`<br>`src/content/platform_adapters.js`<br>`src/content/content_script.js` | `MONTH_2_DOCUMENTATION.md` (§1, §2) | MV3 architecture, DOM adapters, Viewport observation (`IntersectionObserver`) | D-2.1, D-2.2 |
-| **Chapter 3** (Image Engine) | `src/modules/image_provenance.js` | `MONTH_2_DOCUMENTATION.md` (§3.1) | Binary JUMBF pre-scanner (`APP11`, `caBX`), zero-WASM fast path | D-2.3 |
-| **Chapter 3** (Text Engine) | `src/modules/text_extractor.js`<br>`src/modules/text_analyzer.js` | `MONTH_2_DOCUMENTATION.md` (§3.2) | 2-gram conditional entropy ($H_2$), 50-token gating pipeline | D-2.4 |
-| **Chapter 3** (Compliance) | `src/modules/compliance_engine.js` | `MONTH_2_DOCUMENTATION.md` (§3.3) | Three-valued statutory decision logic (`COMPLIANT`, `NON_COMPLIANT`, `UNKNOWN`) | D-2.5 |
-| **Chapter 3** (UI Design) | `src/ui/badge_component.js`<br>`src/ui/drawer_component.js`<br>`src/content/ui_injector.js` | `MONTH_2_DOCUMENTATION.md` (§3.4) | Shadow DOM isolation, reversed hierarchy, plain-English legal verdicts | D-2.6 |
-| **Chapter 3** (Verification) | `month_2_engineering/tests/unit/*.test.js` | `MONTH_2_DOCUMENTATION.md` (§4) | 75/75 passing unit tests across 12 test suites (100% pass rate) | D-2.7 |
+| **Chapter 3** (Architecture) | `month_2_engineering/manifest.json`<br>`src/content/platform_adapters.js`<br>`src/content/content_script.js` | `MONTH_2_DOCUMENTATION.md` (§1, §2, §3.1) | MV3 architecture, DOM adapters, Viewport observation (`IntersectionObserver`) | D-2.1, D-2.2 |
+| **Chapter 3** (Image Engine) | `src/modules/image_provenance.js`<br>`src/modules/jumbf_scanner.js` | `MONTH_2_DOCUMENTATION.md` (§3.2) | Binary JUMBF pre-scanner (`APP11`, `caBX`), zero-WASM fast path | D-2.3 |
+| **Chapter 3** (Text Engine) | `src/modules/text_extractor.js`<br>`src/modules/text_analyzer.js` | `MONTH_2_DOCUMENTATION.md` (§3.3) | Bigram/conditional entropy ($H_2 \ge 4.5, H_{\text{cond}} \ge 1.9$), 50-token gating pipeline | D-2.4 |
+| **Chapter 3** (Compliance) | `src/modules/compliance_engine.js` | `MONTH_2_DOCUMENTATION.md` (§3.4) | Three-valued statutory decision logic (`COMPLIANT`, `NON_COMPLIANT`, `UNKNOWN`) | D-2.5 |
+| **Chapter 3** (UI Design) | `src/ui/badge_component.js`<br>`src/ui/drawer_component.js`<br>`src/content/ui_injector.js` | `MONTH_2_DOCUMENTATION.md` (§3.5) | Shadow DOM isolation, reversed hierarchy, plain-English legal verdicts | D-2.6 |
+| **Chapter 3** (Verification) | `month_2_engineering/tests/unit/*.test.js` | `MONTH_2_DOCUMENTATION.md` (§4) | 75/75 passing unit tests across 15 suites in 5 test files (100% pass rate) | D-2.7 |
 | **Chapter 4** (Exp. A Benchmark) | `month_2_engineering/tests/mock_pages/`<br>`raw_logs/audit_log_*_mock.json` | `MONTH_3_DOCUMENTATION.md` (§4)<br>`results/EMPIRICAL_SUMMARY.md` (§2) | Controlled benchmark ($N=12$), Confusion Matrix, Macro $F_1 = 1.0000$ | D-3.5 |
 | **Chapter 4** (Exp. B Audit) | `month_3_evaluation/raw_logs/`<br>(32 FB, 38 IG, 74 WA logs) | `MONTH_3_DOCUMENTATION.md` (§5)<br>`results/EMPIRICAL_SUMMARY.md` (§3) | In-the-wild audit ($N=144$), 46/46 C2PA stripped, $75.69\%$ dead zone | D-3.5 |
 | **Chapter 4** (Figure 1) | [`results/fig1_verdict_distribution.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig1_verdict_distribution.png) | `MONTH_3_DOCUMENTATION.md` (§5.6) | 300-DPI stacked bar chart of Article 50 verdicts across Meta platforms | D-3.6 |
@@ -144,8 +144,8 @@ To guarantee a seamless thesis submission and oral defense at THWS, this checkli
 - [x] **Figure Rendering Quality:** All three thesis figures (`fig1`–`fig3`) rendered at 300 DPI with zero glyph warnings, no legend overlaps, and publication-standard typography.
 
 ### 5.2 Legal & Policy Rigor
-- [x] **Statutory Precision:** Full alignment with the final enacted text of Regulation (EU) 2024/1689 (EU AI Act), specifically Articles 50(2), 50(4), 50(5), and Recitals 131–134.
-- [x] **Enforcement Timeline Accuracy:** Correct mapping of the European AI Office Code of Practice timeline (December 2, 2026 drafting deadline; February 2, 2027 statutory application).
+- [x] **Statutory Precision:** Full alignment with the enacted text of Regulation (EU) 2024/1689 (EU AI Act Art. 50(2), 50(4), 50(5), Recitals 131–134), the **June 2026** Code of Practice on Transparency of AI-Generated Content, Commission Guidelines **`C(2026) 5054 final`** (20 July 2026), and the Digital Omnibus on AI (**`Regulation (EU) 2026/1744`**).
+- [x] **Enforcement Timeline Accuracy:** Correct mapping of the 2026 regulatory schedule: June 2026 Code of Practice; 20 July 2026 Commission Guidelines; 2 August 2026 general Article 50 application and enforcement; 2 December 2026 transitional deadline under `Regulation (EU) 2026/1744` for legacy pre-2 August 2026 generative AI systems.
 - [x] **Balanced 50/50 Allocation:** Exact equilibrium between legal doctrinal analysis and computer science engineering across all thesis chapters.
 
 ### 5.3 Thesis Manuscript & Defense Readiness

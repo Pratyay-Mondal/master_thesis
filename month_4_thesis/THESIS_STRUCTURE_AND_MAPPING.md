@@ -43,8 +43,8 @@ In accordance with THWS Master's thesis guidelines and the approved research pro
   - **RQ1 (Technical Feasibility):** Can a client-side browser extension verify multimodal AI provenance (C2PA metadata and SynthID text watermarks) in real time without degrading browser responsiveness or violating GDPR data minimization?
   - **RQ2 (Empirical Reality):** To what extent do current social media platform pipelines (specifically Meta's Facebook, Instagram, and WhatsApp Web ecosystems) preserve or destroy technical provenance signals in the wild?
   - **RQ3 (Legal-Technical Synthesis):** How must statutory terms under Article 50 ("detectable", "machine-readable", "deep fake") be operationalized into actionable technical standards and regulatory compliance policies?
-- **1.5 Methodological Triangulation:**  
-  Integration of legal doctrinal analysis, software engineering research (Manifest V3 architecture, Shadow DOM isolation), and empirical observational field auditing.
+- **1.5 Methodological Triangulation & Meta Ecosystem Scope Expansion:**  
+  Integration of legal doctrinal analysis, software engineering research (Manifest V3 architecture, Shadow DOM isolation), and empirical observational field auditing. Explicitly justifies the supervisor-approved expansion beyond Facebook alone (initial proposal baseline) to the **tri-platform Meta ecosystem**: **Facebook** and **Instagram** (shared server-side CDN transcoding and image downscaling pipelines) alongside **WhatsApp Web** (comparative end-to-end encrypted benchmark where metadata stripping occurs client-side prior to transmission).
 - **1.6 Structure and Key Contributions of the Dissertation.**
 
 ---
@@ -56,7 +56,7 @@ In accordance with THWS Master's thesis guidelines and the approved research pro
   - Statutory deconstruction of Article 50:
     - **Article 50(2):** Machine-readable marking and watermarking obligations for AI providers.
     - **Article 50(4):** Mandatory disclosure obligations for deployers of deepfakes and AI-generated public text.
-    - **Article 50(5):** Codes of Practice, harmonized European standards, and implementation timelines (Dec 2, 2026 / Feb 2, 2027).
+    - **Article 50(5) & 2026 Governance Timeline:** Codes of Practice (June 2026), Commission Guidelines `C(2026) 5054 final` (20 July 2026), general application on **2 August 2026**, and the **2 December 2026** transitional deadline for pre-August 2026 systems under the Digital Omnibus on AI (`Regulation (EU) 2026/1744`).
 - **2.2 Cryptographic Container Provenance: The C2PA Standard:**  
   - Coalition for Content Provenance and Authenticity (C2PA) specification and ISO/IEC 19566-5 JUMBF architecture.
   - Manifest structure: Assertion stores, claim dictionaries, signature boxes, and X.509 PKI trust lists.
@@ -65,7 +65,7 @@ In accordance with THWS Master's thesis guidelines and the approved research pro
 - **2.3 Generative Statistical Watermarking: SynthID-Text:**  
   - Algorithmic foundations: Pseudorandom green/red vocabulary partitioning via $g$-functions during autoregressive token sampling.
   - Statistical hypothesis testing: Computing the one-proportion $z$-score and $p$-value over token sequences.
-  - Theoretical bounds: Information-theoretic limits, false positive control, and the Shannon conditional entropy floor ($H_2 \ge 3.0$ bits).
+  - Theoretical bounds: Information-theoretic limits, false positive control, and client-side character entropy gating ($H_2 \ge 4.5$ bits bigram entropy and $H_{\text{cond}} = H_2 - H_1 \ge 1.9$ bits/char).
   - The Micro-Span Blind Spot: Severe statistical power degradation in short text spans ($T < 50$ tokens).
 - **2.4 Cross-Modal Provenance Comparison:**  
   - Detailed comparative analysis of C2PA container signatures vs. SynthID generative watermarks across survival, adversarial robustness, privacy, and computational complexity.
@@ -136,15 +136,15 @@ In accordance with THWS Master's thesis guidelines and the approved research pro
   - Re-evaluating Article 50's legal efficacy in light of empirical evidence.
 - **5.2 Targeted Policy Recommendations for AI Providers (Art. 50(2)):**  
   - Mandatory dual-layer provenance: Coupling C2PA container metadata with generative statistical watermarking.
-  - Public verification API obligations and interoperability standards under the Dec 2, 2026 / Feb 2, 2027 Codes of Practice.
+  - Public verification API obligations and interoperability standards aligning Section 1 of the June 2026 Code of Practice and post-2 December 2026 (`Regulation (EU) 2026/1744`) compliance monitoring.
 - **5.3 Targeted Regulatory Obligations for Social Media Platforms (Art. 50(4)):**  
   - Mandatory preservation of JUMBF/APP11 metadata boxes during image ingestion and CDN transcoding.
   - Enforced deployer disclosure workflows: Transitioning from voluntary "Made with AI" toggles to automated and binding compliance gates.
 - **5.4 Empowering End-Users and Independent Auditors (Art. 50(5)):**  
   - Institutional recognition of client-side browser extensions as vital transparency tooling for civil society.
   - Interface design principles: Progressive disclosure to eliminate cognitive fatigue while preserving auditability.
-- **5.5 Roadmap to the 2026/2027 EU AI Act Enforcement Milestones:**  
-  - Guidance for the European AI Office, European Parliament, and standard-setting organizations (CEN-CENELEC).
+- **5.5 Evaluation of the 2026 EU AI Act Milestones & Post-2026 Standardization:**  
+  - Critical assessment of the June 2026 Code of Practice, 20 July 2026 Guidelines (`C(2026) 5054 final`), 2 August 2026 application, and 2 December 2026 `Regulation (EU) 2026/1744` deadline; concrete guidance for the European AI Office and CEN-CENELEC JTC 21.
 
 ---
 
@@ -169,12 +169,12 @@ This table maps every artifact, table, metric, script, and documentation section
 | **Section 2.3** (C2PA) | `MONTH_1_DOCUMENTATION.md` (§3)<br>`docs/month_1/c2pa_analysis.md` | JUMBF Box Hierarchy, APP11/caBX Chunk Layout | D-1.3 |
 | **Section 2.4** (SynthID) | `MONTH_1_DOCUMENTATION.md` (§4)<br>`docs/month_1/synthid_text_analysis.md` | SynthID $z$-Score Formulation, Shannon Entropy Bounds | D-1.4 |
 | **Section 2.5** (Cross-Modal) | `docs/month_1/c2pa_vs_synthid_comparison.md`<br>`docs/month_1/legal_technical_crosswalk.md` | C2PA vs SynthID Tradeoff Matrix, Statutory Crosswalk | D-1.5, D-1.6 |
-| **Section 3.1–3.3** (Architecture) | `MONTH_2_DOCUMENTATION.md` (§1, §2)<br>`month_2_engineering/manifest.json` | Manifest V3 Topology Diagram, Observer Flowchart | D-2.1, D-2.2 |
-| **Section 3.4** (Image Engine) | `MONTH_2_DOCUMENTATION.md` (§3.1)<br>`src/modules/image_provenance.js` | JUMBF Pre-Scanner Byte Signatures, Benchmark Table | D-2.3 |
-| **Section 3.5** (Text Engine) | `MONTH_2_DOCUMENTATION.md` (§3.2)<br>`src/modules/text_analyzer.js` | 2-Gram Entropy Formulation, 50-Token Gating Rule | D-2.4 |
-| **Section 3.6** (Compliance Engine)| `MONTH_2_DOCUMENTATION.md` (§3.3)<br>`src/modules/compliance_engine.js` | Legal Decision Table (6 Deterministic Cases) | D-2.5 |
-| **Section 3.7** (UI Components) | `MONTH_2_DOCUMENTATION.md` (§3.4)<br>`src/ui/drawer_component.js` | Reversed Visual Hierarchy, Plain-English Verdict Specs | D-2.6 |
-| **Section 3.8** (Unit Testing) | `MONTH_2_DOCUMENTATION.md` (§4)<br>`month_2_engineering/tests/unit/` | 75/75 Passing Unit Tests (Table across 12 suites) | D-2.7 |
+| **Section 3.1–3.3** (Architecture) | `MONTH_2_DOCUMENTATION.md` (§1, §2, §3.1)<br>`month_2_engineering/manifest.json` | Manifest V3 Topology Diagram, Dual-Observer & Adapter Flowchart | D-2.1, D-2.2 |
+| **Section 3.4** (Image Engine) | `MONTH_2_DOCUMENTATION.md` (§3.2)<br>`src/modules/image_provenance.js` | JUMBF Pre-Scanner Byte Signatures, Benchmark Table | D-2.3 |
+| **Section 3.5** (Text Engine) | `MONTH_2_DOCUMENTATION.md` (§3.3)<br>`src/modules/text_analyzer.js` | Bigram/Conditional Entropy Gating ($H_2 \ge 4.5, H_{\text{cond}} \ge 1.9$), 50-Token Rule | D-2.4 |
+| **Section 3.6** (Compliance Engine)| `MONTH_2_DOCUMENTATION.md` (§3.4)<br>`src/modules/compliance_engine.js` | Legal Decision Table (Deterministic Article 50 Matrix) | D-2.5 |
+| **Section 3.7** (UI Components) | `MONTH_2_DOCUMENTATION.md` (§3.5)<br>`src/ui/drawer_component.js` | Reversed Visual Hierarchy, Plain-English Verdict Specs | D-2.6 |
+| **Section 3.8** (Unit Testing) | `MONTH_2_DOCUMENTATION.md` (§4)<br>`month_2_engineering/tests/unit/` | 75/75 Passing Unit Tests (15 suites across 5 test files) | D-2.7 |
 | **Section 4.1–4.2** (Exp. A) | `MONTH_3_DOCUMENTATION.md` (§4)<br>`month_3_evaluation/results/EMPIRICAL_SUMMARY.md` | Confusion Matrix ($N=12$), Precision, Recall, $F_1=1.0000$ | D-3.5 |
 | **Section 4.3–4.4** (Exp. B) | `MONTH_3_DOCUMENTATION.md` (§5)<br>`month_3_evaluation/results/EMPIRICAL_SUMMARY.md` | In-the-Wild Audit Table ($N=144$), Medians 60/16/26, Latency 50.86ms | D-3.5 |
 | **Section 4.5** (Figures) | `month_3_evaluation/results/` | `fig1_verdict_distribution.png`, `fig2_token_length_deadzone.png`, `fig3_processing_latency.png` | D-3.6, D-3.7, D-3.8 |

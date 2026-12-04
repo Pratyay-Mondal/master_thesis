@@ -15,7 +15,7 @@
 
 ## 3.3 Binary Image Provenance Engine (`FR-01`)
 - **Sub-Millisecond JUMBF Pre-Scanner (`jumbf_scanner.js`):** Scans binary `Uint8Array` image buffers for JPEG `APP11` (`0xFF 0xEB ... JP\0\0`) and PNG/WebP `caBX` boxes without incurring WebAssembly initialization overhead on stripped CDN assets.
-- **WASM Trust Verification (`wasm_loader.js` & `image_provenance.js`):** Invokes C2PA WASM validation only when a JUMBF container is positively detected; otherwise classifies immediately as `STRIPPED` or `NONE`.
+- **WASM Verification Bridge & Fallback (`wasm_loader.js` & `image_provenance.js`):** Attempts native Rust/WASM verification (`c2pa_wasm` crate source in `month_2_engineering/c2pa_wasm/`) only when a JUMBF container is positively detected; if no compiled `.wasm` binary is packaged in unpacked development mode, seamlessly falls back to high-speed JS header claim extraction (`WasmLoader.fallbackVerify()`), while immediately returning `STRIPPED` or `NONE` whenever JUMBF pre-scan is negative.
 
 ## 3.4 Statistical Text Provenance & Entropy Gating (`FR-02`)
 - **Boilerplate Filtering (`text_extractor.js`):** Strips UI chrome, timestamps, and nested virtual DOM duplicates, normalizing zero-width joiners.
@@ -36,4 +36,4 @@
 - **Reversed Information Hierarchy:** Plain-English legal compliance verdicts at the top for non-technical users, with collapsible technical diagnostics (C2PA status, token count, $H_2$, $z$-score, $p$-value) tucked below, plus one-click anonymized **"📥 Export Session JSON"**.
 
 ## 3.7 Verification & Unit Test Suite
-- Insert **Table 3.1**: Summary of `npm --prefix month_2_engineering test` — **75/75 passing unit tests** across 12 suites (`compliance_engine`, `ui_components`, `drawer_positioning`, `event_isolation`, `jumbf_scanner`, `platform_adapters`, `instagram_mock_regression`, `text_extractor`, `text_analyzer`, `background_privacy`, `text_provenance`, etc.).
+- Insert **Table 3.1**: Summary of `npm --prefix month_2_engineering test` — **75/75 passing unit tests** across 15 suites in 5 unit test files (`compliance_engine.test.js`, `drawer_top_layer.test.js`, `jumbf_scanner.test.js`, `platform_adapters.test.js`, `text_provenance.test.js`).

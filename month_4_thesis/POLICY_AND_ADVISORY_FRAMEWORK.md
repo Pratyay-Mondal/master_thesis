@@ -20,7 +20,7 @@ However, the empirical findings of this Master's thesis reveal a profound **de j
 - **0% Platform Disclosure Compliance:** Exactly **$0.0\%$ ($0/144$)** of public live posts featured native platform AI labels (`"AI info"`, `"KI-Info"`), demonstrating that voluntary user self-disclosure toggles fail entirely in practice.
 - **75.69% Micro-Span Verification Dead Zone:** More than three-quarters ($109/144$) of live social media captions fell below the 50-token statistical watermarking threshold ($100\%$ on Instagram, $79.7\%$ on WhatsApp Web), rendering standalone statistical watermarking incapable of verifying short-form viral text.
 
-This document synthesizes these empirical findings into a **tripartite regulatory and technical advisory framework** designed for Chapter 5 of the thesis, providing actionable policy recommendations for AI Providers, Social Media Platforms, and Independent Auditors ahead of the statutory enforcement milestones on **December 2, 2026** and **February 2, 2027**.
+This document synthesizes these empirical findings into a **tripartite regulatory and technical advisory framework** designed for Chapter 5 of the thesis, providing actionable policy recommendations for AI Providers, Social Media Platforms, and Independent Auditors contextualized within the enacted **2026 EU AI Act transparency regime**: the **June 2026** *Code of Practice on Transparency of AI-Generated Content*, the **20 July 2026** Commission Guidelines (`C(2026) 5054 final`), the **2 August 2026** general date of application of Article 50, and the **2 December 2026** transitional deadline under the *Digital Omnibus on AI* (`Regulation (EU) 2026/1744`) for pre-August 2026 legacy generative AI systems.
 
 ---
 
@@ -58,7 +58,7 @@ To achieve genuine statutory compliance under Article 50(2), standard-setting bo
 A critical bottleneck of statistical text watermarking (such as SynthID-Text) is that detection requires calculating $z$-scores using the provider's private pseudorandom $g$-function. If the key is kept entirely secret, third-party auditors cannot verify compliance; if the key is made public, malicious deployers can easily strip the watermark through beam-search token substitutions.
 
 **Regulatory Recommendation:**
-The Code of Practice under Article 50(5) must require AI providers to offer **zero-knowledge or privacy-preserving verification endpoints** accessible to independent client-side tools:
+Building on Section 1 (*Providers*) of the June 2026 *Code of Practice on Transparency of AI-Generated Content* and Article 50(5)/(7), harmonized European standards and future Commission implementing acts should require AI providers to offer **zero-knowledge or privacy-preserving verification endpoints** accessible to independent client-side tools:
 - The endpoint must accept strictly minimized text hashes or token sequences (`NFR-01`), avoiding user profiling.
 - The service must return standardized JSON payloads:
   ```json
@@ -142,16 +142,17 @@ User-experience testing in Month 2 revealed that presenting raw cryptographic si
 
 ---
 
-## 5. Regulatory Implementation Timeline & Standardization Roadmap
+## 5. Enacted Regulatory Implementation Timeline & Post-2026 Standardization Roadmap
 
-To ensure smooth operationalization before statutory enforcement begins, standard-setting organizations and the European AI Office should adhere to the following roadmap:
+Empirical auditing in Chapter 4 occurred against the backdrop of Article 50's enacted 2026 milestones. To close the observed *de facto* compliance gap during ongoing enforcement and upcoming Commission implementing reviews, stakeholders and standard-setting bodies should execute the following roadmap:
 
-| Target Milestone | Stakeholder | Required Deliverable / Action |
+| Milestone Date | Instrument / Actor | Statutory Status / Required Deliverable |
 |:---|:---|:---|
-| **Q2 2026** | **CEN-CENELEC JTC 21** | Release draft Harmonised Standards for Article 50(2) machine-readable marking, specifying joint C2PA + statistical watermarking protocols. |
-| **Dec 2, 2026** | **European AI Office** | Finalize the official **Code of Practice for General-Purpose AI Models & Transparency**, formalizing verification API specifications. |
-| **Feb 2, 2027** | **AI Providers & Deployers** | **Full statutory enforcement of Article 50(2) and 50(4)**. National market surveillance authorities begin imposing Article 99 administrative fines (up to €35M or 7% of global turnover). |
-| **Q3 2027** | **Civil Society & Regulators** | Deployment of independent client-side auditing frameworks across EU consumer watchdogs for continuous in-the-wild compliance monitoring. |
+| **June 2026** | **European AI Office** | Publication of the final ***Code of Practice on Transparency of AI-Generated Content*** (Section 1: *Providers*; Section 2: *Deployers*). |
+| **20 July 2026** | **European Commission** | Adoption of ***Guidelines on the implementation of the transparency obligations under Article 50 of Regulation (EU) 2024/1689*** (`C(2026) 5054 final`). |
+| **2 August 2026** | **All In-Scope Providers & Deployers** | **General date of application of Article 50** transparency obligations and national market surveillance / AI Office enforcement powers. |
+| **2 December 2026** | **Legacy GenAI Providers (`Regulation (EU) 2026/1744`)** | **Transitional deadline under the Digital Omnibus on AI** for generative AI systems placed on the market before 2 August 2026 to comply with **Article 50(2)** machine-readable marking. |
+| **Post-Dec 2026 (Ongoing)** | **CEN-CENELEC JTC 21, AI Office & VLOPs** | Operationalize harmonized JUMBF metadata-preservation rules for social CDNs, standardized privacy-preserving verification APIs (`NFR-01`), and independent client-side auditing watchdogs (potential Art. 50(7) implementing acts if Code adherence proves inadequate). |
 
 ---
 

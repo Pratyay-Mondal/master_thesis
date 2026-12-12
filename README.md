@@ -17,8 +17,8 @@
 | [`docs/month_1/`](docs/month_1/) | Legal doctrinal analysis (EU AI Act Art. 50), C2PA & SynthID-Text survival/perturbation scripts, bibliography, and `tool_requirements_v01.md`. | Frozen (`v1.0-thesis`) |
 | [`month_2_engineering/`](month_2_engineering/) | Manifest V3 Chrome extension (**AI Transparency & Provenance Validator**): `FR-01`–`FR-04`, GDPR `NFR-01` proxy, 4-state mock testbeds, and 75 unit tests. | Frozen (`v1.0-thesis`) |
 | [`month_3_evaluation/`](month_3_evaluation/) | Empirical evaluation workspace: 6 raw JSON session logs ($N = 12$ mock, $N = 144$ live), `analyze_audit_logs.py`, `EMPIRICAL_SUMMARY.md`, and 300-DPI figures (`fig1`–`fig3`). | Frozen (`v1.0-thesis`) |
-| [`month_4_thesis/`](month_4_thesis/) | Legal-technical synthesis, thesis chapter mapping (`THESIS_STRUCTURE_AND_MAPPING.md`), tripartite policy framework, and 15-minute defense outline. | Frozen (`v1.0-thesis`) |
-| [`documentation/`](documentation/) | Standalone CC BY-NC 4.0 technical & empirical reference manuals (`MONTH_1_DOCUMENTATION.md` through `MONTH_4_DOCUMENTATION.md`). | Frozen (`v1.0-thesis`) |
+| [`month_4_thesis/`](month_4_thesis/) | Legal-technical synthesis, thesis chapter mapping (`THESIS_STRUCTURE_AND_MAPPING.md`), tripartite policy framework, 15-minute defense outline, and [`PEER_USABILITY_PROTOCOL.md`](month_4_thesis/PEER_USABILITY_PROTOCOL.md). | Frozen (`v1.0-thesis`) + UX Protocol |
+| [`documentation/`](documentation/) | Standalone CC BY-NC 4.0 reference manuals (`MONTH_1_DOCUMENTATION.md`–`MONTH_4_DOCUMENTATION.md`) and qualitative UX log ([`PEER_FEEDBACK_DOCUMENTATION.md`](documentation/PEER_FEEDBACK_DOCUMENTATION.md)). | Frozen (`v1.0-thesis`) + UX Log |
 | [`thesis_manuscript/`](thesis_manuscript/) | Clean manuscript drafting workspace (`00_frontmatter.md` – `06_conclusion_future_work.md`, `bibliography.bib`) isolated from frozen code/data. | Active Writing |
 
 ---
@@ -45,6 +45,7 @@ python3 month_3_evaluation/scripts/analyze_audit_logs.py
 ```
 
 - View compiled empirical report: [`month_3_evaluation/results/EMPIRICAL_SUMMARY.md`](month_3_evaluation/results/EMPIRICAL_SUMMARY.md)
+- View qualitative peer UX evaluation & iteration log: [`documentation/PEER_FEEDBACK_DOCUMENTATION.md`](documentation/PEER_FEEDBACK_DOCUMENTATION.md)
 - View master artifact cross-reference: [`documentation/MONTH_4_DOCUMENTATION.md`](documentation/MONTH_4_DOCUMENTATION.md)
 
 ---

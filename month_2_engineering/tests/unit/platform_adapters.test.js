@@ -21,6 +21,7 @@ await import('../../src/modules/text_analyzer.js');
 
 const { PlatformAdapters, TextExtractor, TextAnalyzer } = globalThis.AITransparency;
 const InstagramAdapter = PlatformAdapters.InstagramAdapter || globalThis.AITransparency.InstagramAdapter;
+const FacebookAdapter = PlatformAdapters.FacebookAdapter || globalThis.AITransparency.FacebookAdapter;
 const { PLATFORMS } = PlatformAdapters;
 
 test('Platform Detection Strategy', async (t) => {
@@ -164,6 +165,40 @@ test('Platform Native Label Detection', async (t) => {
       querySelectorAll: () => []
     };
     assert.equal(PlatformAdapters.detectPlatformNativeLabel(PLATFORMS.FACEBOOK, mockPost), false);
+  });
+
+  await t.test('identifies "AI content" in Instagram sub-header span beneath username', () => {
+    const aiContentSpan = {
+      tagName: 'SPAN',
+      textContent: 'AI content',
+      innerText: 'AI content',
+      getAttribute: () => null
+    };
+    const mockInstagramPost = {
+      innerText: 'mrbeanmemez • 2 d\nSuggested for you',
+      textContent: 'mrbeanmemez • 2 d\nSuggested for you',
+      querySelectorAll: (sel) => {
+        if (sel.includes('header span')) return [aiContentSpan];
+        return [];
+      }
+    };
+    assert.equal(InstagramAdapter.hasNativePlatformLabel(mockInstagramPost), true);
+    assert.equal(InstagramAdapter.hasNativeLabel(mockInstagramPost), true);
+  });
+
+  await t.test('identifies "AI content" in Facebook header layout and matches German "KI-Inhalt"/"KI-Inhalte" and "AI-generated"', () => {
+    const mockFacebookPost = {
+      innerText: 'Page Name • 2 h\nAI content\nSuggested for you',
+      querySelectorAll: () => []
+    };
+    assert.equal(FacebookAdapter.hasNativePlatformLabel(mockFacebookPost), true);
+
+    const mockGermanSingular = { innerText: 'KI-Inhalt', querySelectorAll: () => [] };
+    const mockGermanPlural = { innerText: 'KI-Inhalte', querySelectorAll: () => [] };
+    const mockHyphenated = { innerText: 'AI-generated image', querySelectorAll: () => [] };
+    assert.equal(PlatformAdapters.detectPlatformNativeLabel(PLATFORMS.FACEBOOK, mockGermanSingular), true);
+    assert.equal(PlatformAdapters.detectPlatformNativeLabel(PLATFORMS.INSTAGRAM, mockGermanPlural), true);
+    assert.equal(PlatformAdapters.detectPlatformNativeLabel(PLATFORMS.FACEBOOK, mockHyphenated), true);
   });
 });
 

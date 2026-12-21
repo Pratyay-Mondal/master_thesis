@@ -575,29 +575,31 @@ def main():
         description="Empirical Evaluation & Telemetry Analysis Engine for THWS Master's Thesis"
     )
     parser.add_argument(
-        '--logs-dir',
+        '--input-dir', '--logs-dir',
+        dest='input_dir',
         default='month_3_evaluation/raw_logs',
-        help='Directory containing exported audit session JSON files'
+        help='Directory containing exported audit session JSON files (default: month_3_evaluation/raw_logs)'
     )
     parser.add_argument(
         '--output-dir',
         default='month_3_evaluation/results',
-        help='Directory to output evaluation reports and figures'
+        help='Directory to output evaluation reports and figures (default: month_3_evaluation/results)'
     )
     parser.add_argument(
         '--report-path',
-        default='month_3_evaluation/results/EMPIRICAL_SUMMARY.md',
-        help='Path to output Markdown summary report'
+        default=None,
+        help='Path to output Markdown summary report (default: <output-dir>/EMPIRICAL_SUMMARY.md)'
     )
 
     args = parser.parse_args()
+    report_path = args.report_path or os.path.join(args.output_dir, 'EMPIRICAL_SUMMARY.md')
 
     print("================================================================================")
     print("THWS Master's Thesis — Empirical Telemetry Analysis Engine (Month 3)")
     print("AI Transparency in the Wild: Bridging Technical Provenance & Legal Compliance")
     print("================================================================================")
 
-    records, files = load_logs(args.logs_dir)
+    records, files = load_logs(args.input_dir)
     print(f"[*] Discovered {len(files)} log file(s) with {len(records)} total telemetry record(s).")
 
     # Partition into Experiment A (Mocks) and Experiment B (Live Feeds)
@@ -614,7 +616,7 @@ def main():
     exp_a = analyze_experiment_a(mock_records)
     exp_b = analyze_experiment_b(live_records)
 
-    generate_markdown_report(exp_a, exp_b, len(files), args.report_path)
+    generate_markdown_report(exp_a, exp_b, len(files), report_path)
     generate_charts(exp_b, args.output_dir)
 
     print("[*] Telemetry analysis and report generation complete.")

@@ -32,6 +32,9 @@
     UNKNOWN: 'unknown'
   };
 
+  const META_AI_LABEL_REGEX =
+    /\b(ai\s*info|ai\s*content|ai[- ]generated|made\s*with\s*ai|ki-info|ki-inhalt(?:e)?|mit\s*ki\s*erstellt|ai\s*label)\b/i;
+
   class PlatformAdapters {
     /**
      * Determines the active social media platform based on DOM dataset or window.location.href.
@@ -357,7 +360,7 @@
 
       if (typeof postNode.querySelectorAll === 'function') {
         const attrElements = postNode.querySelectorAll(
-          '[aria-label], [title], [aria-description], a[href*="ai_info"], a[href*="ki_info"], .ig-ai-tag, [class*="ai-tag"]'
+          '[aria-label], [title], [aria-description], a[href*="ai_info"], a[href*="ki_info"], .ig-ai-tag, [class*="ai-tag"], header, .post-header, [class*="header"], header span'
         );
         for (const el of attrElements) {
           if (el.getAttribute) {
@@ -375,22 +378,26 @@
           if (el.innerText) {
             attrParts.push(el.innerText);
           }
+          if (el.textContent) {
+            attrParts.push(el.textContent);
+          }
         }
       }
 
       const combined = `${text} ${attrParts.join(' ')}`.toLowerCase();
 
-      // Multilingual patterns with word boundaries matching Meta's label terminology updates:
-      // "AI info", "AI-Info", "Made with AI", German "KI-Info", "Mit KI erstellt", Spanish/French variants
+      // Primary Meta AI label regex (word-boundary safe against lookalikes like "Hawaii info")
+      if (META_AI_LABEL_REGEX.test(combined)) {
+        return true;
+      }
+
+      // Additional multilingual / emoji-prefixed patterns matching Meta's label terminology updates
       const patterns = [
         /(?:🤖|✨)?\s*ai[\s\-_/:]*info\b/i,
         /(?:🤖|✨)?\s*ki[\s\-_/:]*info\b/i,
-        /\bmade\s+with\s+ai\b/i,
-        /\bmit\s+ki\s+erstellt\b/i,
         /\bgeneriert\s+mit\s+ki\b/i,
         /\b(?:info\s+(?:sobre\s+)?ia|creado\s+con\s+ia)\b/i,
         /\b(?:info\s+ia|créé\s+avec\s+(?:l’|l')?ia)\b/i,
-        /\bai\s+generated\b/i,
         /\bgenerated\s+with\s+ai\b/i
       ];
 
@@ -405,22 +412,44 @@
     static hasNativeLabel(postNode) {
       return this.detectPlatformNativeLabel(PLATFORMS.INSTAGRAM, postNode);
     }
+
+    /**
+     * Alias matching adapter interface conventions.
+     * @param {Element} postNode
+     * @returns {boolean}
+     */
+    static hasNativePlatformLabel(postNode) {
+      return this.detectPlatformNativeLabel(PLATFORMS.INSTAGRAM, postNode);
+    }
   }
 
   const InstagramAdapter = {
     getAnchorElement: (postNode) => PlatformAdapters.getAnchorElement(PLATFORMS.INSTAGRAM, postNode),
     hasNativeLabel: (postNode) => PlatformAdapters.detectPlatformNativeLabel(PLATFORMS.INSTAGRAM, postNode),
+    hasNativePlatformLabel: (postNode) => PlatformAdapters.detectPlatformNativeLabel(PLATFORMS.INSTAGRAM, postNode),
     getPostSelectors: () => PlatformAdapters.getPostSelectors(PLATFORMS.INSTAGRAM),
     extractMediaElements: (postNode) => PlatformAdapters.extractMediaElements(PLATFORMS.INSTAGRAM, postNode),
     extractTextContent: (postNode) => PlatformAdapters.extractTextContent(PLATFORMS.INSTAGRAM, postNode)
   };
 
+  const FacebookAdapter = {
+    getAnchorElement: (postNode) => PlatformAdapters.getAnchorElement(PLATFORMS.FACEBOOK, postNode),
+    hasNativeLabel: (postNode) => PlatformAdapters.detectPlatformNativeLabel(PLATFORMS.FACEBOOK, postNode),
+    hasNativePlatformLabel: (postNode) => PlatformAdapters.detectPlatformNativeLabel(PLATFORMS.FACEBOOK, postNode),
+    getPostSelectors: () => PlatformAdapters.getPostSelectors(PLATFORMS.FACEBOOK),
+    extractMediaElements: (postNode) => PlatformAdapters.extractMediaElements(PLATFORMS.FACEBOOK, postNode),
+    extractTextContent: (postNode) => PlatformAdapters.extractTextContent(PLATFORMS.FACEBOOK, postNode)
+  };
+
   PlatformAdapters.InstagramAdapter = InstagramAdapter;
+  PlatformAdapters.FacebookAdapter = FacebookAdapter;
+  PlatformAdapters.META_AI_LABEL_REGEX = META_AI_LABEL_REGEX;
   PlatformAdapters.PLATFORMS = PLATFORMS;
 
   if (typeof root !== 'undefined') {
     root.AITransparency = root.AITransparency || {};
     root.AITransparency.InstagramAdapter = InstagramAdapter;
+    root.AITransparency.FacebookAdapter = FacebookAdapter;
   }
 
   return PlatformAdapters;

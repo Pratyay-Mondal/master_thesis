@@ -43,6 +43,8 @@
   const PILL_THEMES = {
     SCANNING: {
       label: '🔍 AI: Auditing...',
+      subtitle: 'Checking post media and text for verifiable AI transparency signals.',
+      tooltip: 'Checking post media and text for verifiable AI transparency signals.',
       bg: '#1c64f2',
       border: '#3f83f8',
       text: '#ffffff',
@@ -50,20 +52,26 @@
     },
     VERIFIED: {
       label: '🟢 Verified AI',
+      subtitle: 'Verified AI signal detected alongside a visible disclosure label.',
+      tooltip: 'Verified AI: Valid cryptographic provenance or AI watermark found with a visible disclosure label.',
       bg: '#057a55',
       border: '#10b981',
       text: '#ffffff',
       glow: 'rgba(16, 185, 129, 0.45)'
     },
     PLATFORM_TAGGED: {
-      label: '🟡 Platform Tagged',
+      label: '🟡 AI Label (No Proof)',
+      subtitle: 'Marked as AI by platform, but no cryptographic metadata found.',
+      tooltip: 'AI Label (No Proof): Marked as AI by platform, but no cryptographic metadata found.',
       bg: '#b45309',
       border: '#f59e0b',
       text: '#ffffff',
       glow: 'rgba(245, 158, 11, 0.45)'
     },
     UNDISCLOSED_AI: {
-      label: '🔴 Undisclosed AI',
+      label: '🔴 Unlabeled AI',
+      subtitle: 'Verified AI signal detected, but no visible disclosure label.',
+      tooltip: 'Unlabeled AI: Verified AI signal detected, but no visible disclosure label.',
       bg: '#b91c1c',
       border: '#ef4444',
       text: '#ffffff',
@@ -71,6 +79,8 @@
     },
     NO_SIGNAL: {
       label: '⚪ Unverifiable',
+      subtitle: 'No metadata or verifiable signal found either way (does not mean human-made).',
+      tooltip: 'Unverifiable: No metadata or verifiable signal found either way (does not mean human-made).',
       bg: '#374151',
       border: '#6b7280',
       text: '#f9fafb',
@@ -135,16 +145,14 @@
       const base = PILL_THEMES[stateKey] || PILL_THEMES.NO_SIGNAL;
       if (!this._compliance) return base.label;
 
-      const img = this._compliance.signals?.image;
-
       if (stateKey === 'UNDISCLOSED_AI') {
-        return '🔴 Undisclosed AI';
+        return '🔴 Unlabeled AI';
       }
       if (stateKey === 'VERIFIED') {
-        return img?.c2paStatus === 'VALID' ? '🟢 Verified (C2PA)' : '🟢 Verified AI';
+        return '🟢 Verified AI';
       }
       if (stateKey === 'PLATFORM_TAGGED') {
-        return '🟡 Platform Tagged';
+        return '🟡 AI Label (No Proof)';
       }
       if (stateKey === 'NO_SIGNAL') {
         return '⚪ Unverifiable';
@@ -153,11 +161,24 @@
       return base.label;
     }
 
+    /**
+     * Resolves a concise plain-English hover tooltip explaining the badge state.
+     */
+    resolveTooltip(stateKey) {
+      const base = PILL_THEMES[stateKey] || PILL_THEMES.NO_SIGNAL;
+      const img = this._compliance?.signals?.image;
+      if (stateKey === 'VERIFIED' && img?.c2paStatus === 'VALID') {
+        return 'Verified AI: Valid cryptographic C2PA manifest found alongside a visible disclosure label.';
+      }
+      return base.tooltip || base.subtitle || base.label;
+    }
+
     render() {
       if (!this._shadow) return;
 
       const theme = PILL_THEMES[this._state] || PILL_THEMES.SCANNING;
       const pillLabel = this.resolvePillLabel(this._state);
+      const pillTooltip = this.resolveTooltip(this._state);
 
       this._shadow.innerHTML = `
         <style>
@@ -169,7 +190,7 @@
             margin: 4px 8px;
             margin-left: 8px;
             z-index: 9999;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
           }
 
           .ai-pill-btn {
@@ -204,7 +225,7 @@
           }
         </style>
 
-        <button class="ai-pill-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+        <button class="ai-pill-btn" type="button" title="${escapeHtml(pillTooltip)}" aria-label="${escapeHtml(pillTooltip)}" aria-haspopup="dialog" aria-expanded="false">
           <span>${escapeHtml(pillLabel)}</span>
         </button>
         <ai-audit-drawer></ai-audit-drawer>

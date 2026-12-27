@@ -42,6 +42,7 @@
       this.intersectionObserver = null;
       this.mutationObserver = null;
       this.debounceTimer = null;
+      this.initialScanTimers = [];
       this.processedCount = 0;
       this.isTornDown = false;
     }
@@ -60,8 +61,10 @@
       this.initIntersectionObserver();
       this.initMutationObserver();
 
-      // Immediate initial scan for pre-rendered static HTML mock pages & server-rendered feeds
+      // Immediate initial scan + lightweight throttled follow-ups so above-the-fold
+      // React-hydrated posts are processed even when the user does not scroll.
       this.scanExistingPosts();
+      this.scheduleInitialViewportScans();
 
       // Listen for client-side SPA navigation events (Meta React router)
       window.addEventListener('popstate', () => this.handleNavigationChange());
@@ -76,7 +79,95 @@
       const root = (typeof document !== 'undefined' ? (document.body || document.documentElement) : null);
       if (root) {
         this.queueUninspectedPosts(root);
+        this.inspectVisibleQueuedPosts(root);
       }
+    }
+
+    /**
+     * Schedules lightweight idle checks (~1s, 2.5s, 4s) to catch above-the-fold
+     * containers mounted or hydrated after initial load without requiring a scroll event.
+     * Stops silently once no unscanned visible containers remain.
+     */
+    scheduleInitialViewportScans(delays = [1000, 2500, 4000]) {
+      this.clearInitialScanTimers();
+      for (const delay of delays) {
+        const timerId = setTimeout(() => {
+          if (!this.checkContextOrTeardown()) return;
+          const root = (typeof document !== 'undefined' ? (document.body || document.documentElement) : null);
+          if (!root) return;
+          this.queueUninspectedPosts(root);
+          this.inspectVisibleQueuedPosts(root);
+        }, delay);
+        this.initialScanTimers.push(timerId);
+      }
+    }
+
+    /**
+     * Cancels any pending initial viewport scan timers.
+     */
+    clearInitialScanTimers() {
+      if (Array.isArray(this.initialScanTimers)) {
+        for (const id of this.initialScanTimers) {
+          clearTimeout(id);
+        }
+        this.initialScanTimers = [];
+      }
+    }
+
+    /**
+     * Directly triggers auditing for any queued-but-uninspected posts currently
+     * inside the visible viewport (safely deduplicated by data-ai-transparency-inspected).
+     */
+    inspectVisibleQueuedPosts(root) {
+      if (!root || typeof root.querySelectorAll !== 'function' || !this.checkContextOrTeardown()) {
+        return 0;
+      }
+
+      const vpHeight = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 800;
+      const queued = root.querySelectorAll('[data-ai-transparency-queued="true"]:not([data-ai-transparency-inspected="true"])');
+      let triggered = 0;
+
+      queued.forEach((postElement) => {
+        if (
+          postElement.getAttribute('data-ai-transparency-inspected') === 'true' ||
+          (postElement.parentElement &&
+            typeof postElement.parentElement.closest === 'function' &&
+            postElement.parentElement.closest('[data-ai-transparency-inspected="true"]')) ||
+          (typeof postElement.querySelector === 'function' &&
+            postElement.querySelector('[data-ai-transparency-inspected="true"]'))
+        ) {
+          return;
+        }
+
+        const rect = typeof postElement.getBoundingClientRect === 'function'
+          ? postElement.getBoundingClientRect()
+          : null;
+        if (!rect || (rect.width === 0 && rect.height === 0)) {
+          return;
+        }
+
+        const isVisible = rect.bottom >= -100 && rect.top <= vpHeight + 100;
+        if (!isVisible) return;
+
+        if (this.intersectionObserver && typeof this.intersectionObserver.unobserve === 'function') {
+          try {
+            this.intersectionObserver.unobserve(postElement);
+          } catch (_) {}
+        }
+
+        postElement.setAttribute('data-ai-transparency-inspected', 'true');
+        if (typeof postElement.closest === 'function') {
+          const enclosingRow = postElement.closest('[role="row"]');
+          if (enclosingRow) {
+            enclosingRow.setAttribute('data-ai-transparency-inspected', 'true');
+          }
+        }
+
+        triggered++;
+        this.handleVisiblePost(postElement);
+      });
+
+      return triggered;
     }
 
     /**
@@ -119,6 +210,7 @@
         clearTimeout(this.debounceTimer);
         this.debounceTimer = null;
       }
+      this.clearInitialScanTimers();
       console.info(
         `${PREFIX} [Lifecycle] Extension reloaded or context disconnected. Observers gracefully unmounted until page refresh.`
       );
@@ -409,7 +501,7 @@
       if (textAudit?.isWatermarked && !hasNativeLabel) {
         return {
           status: 'UNLABELED_AI',
-          label: `🚨 AI: Undisclosed AI Text (z=${textAudit.zScore.toFixed(1)})`,
+          label: '🔴 Unlabeled AI',
           details: combinedDetails
         };
       }
@@ -434,7 +526,7 @@
       if (hasNativeLabel || imageAudit?.platformLabel) {
         return {
           status: 'PLATFORM_TAG',
-          label: '⚠️ AI: Platform Tagged',
+          label: '🟡 AI Label (No Proof)',
           details: combinedDetails
         };
       }

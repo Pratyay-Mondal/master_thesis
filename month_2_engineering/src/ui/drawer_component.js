@@ -46,6 +46,19 @@
     }
   }
 
+  function formatVerdictStatus(status) {
+    switch (status) {
+      case 'COMPLIANT':
+        return 'Compliant';
+      case 'NON_COMPLIANT':
+        return 'Non-Compliant';
+      case 'UNKNOWN':
+        return 'Unknown';
+      default:
+        return String(status ?? 'Unknown');
+    }
+  }
+
   class AiAuditDrawer extends BaseHTMLElement {
     /**
      * One-click session audit log exporter for empirical evaluation.
@@ -387,6 +400,29 @@
       const art50_4 = articles.article50_4 || { status: 'UNKNOWN', rationale: 'Pending evaluation.' };
       const art50_5 = articles.article50_5 || { status: 'COMPLIANT', rationale: 'Active Shadow DOM overlay.' };
 
+      const STATE_DISPLAY = {
+        VERIFIED: {
+          label: '🟢 Verified AI',
+          subtitle: 'Verified AI signal detected alongside a visible disclosure label.'
+        },
+        PLATFORM_TAGGED: {
+          label: '🟡 AI Label (No Proof)',
+          subtitle: 'Marked as AI by platform, but no cryptographic metadata found.'
+        },
+        UNDISCLOSED_AI: {
+          label: '🔴 Unlabeled AI',
+          subtitle: 'Verified AI signal detected, but no visible disclosure label.'
+        },
+        NO_SIGNAL: {
+          label: '⚪ Unverifiable',
+          subtitle: 'No metadata or verifiable signal found either way (does not mean human-made).'
+        }
+      };
+      const currentDisplay = STATE_DISPLAY[data?.overallState] || STATE_DISPLAY.NO_SIGNAL;
+      const explorerArt50Url = 'https://artificialintelligenceact.eu/article/50/';
+      const guidelinesOpUrl = 'https://op.europa.eu/en/publication-detail/-/publication/caabe0cd-de39-11f1-ba80-01aa75ed71a1/language-en';
+      const aiActOpUrl = 'https://op.europa.eu/en/publication-detail/-/publication/b1730fb2-8f1c-11f1-9262-01aa75ed71a1';
+
       this._shadow.innerHTML = `
         <style>
           :host {
@@ -399,7 +435,7 @@
             padding: 0;
             background: transparent;
             z-index: 2147483647;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             font-size: 12px;
             line-height: 1.45;
             color: #f3f4f6;
@@ -426,6 +462,7 @@
             overflow-x: hidden;
             animation: slideFadeIn 0.16s ease-out;
             box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
           }
 
           @keyframes slideFadeIn {
@@ -500,13 +537,36 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             margin-bottom: 5px;
+          }
+
+          .verdict-article-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
           }
 
           .verdict-article {
             font-weight: 700;
             font-size: 12px;
             color: #f9fafb;
+          }
+
+          .article-read-link {
+            font-size: 10px;
+            font-weight: 600;
+            color: #60a5fa;
+            text-decoration: none;
+            white-space: nowrap;
+            opacity: 0.88;
+          }
+
+          .article-read-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+            color: #93c5fd;
           }
 
           .verdict-pill {
@@ -588,13 +648,118 @@
 
           .technical-chevron {
             font-size: 10px;
+            display: inline-block;
+            margin-left: auto;
             transition: transform 0.2s ease;
             color: #9ca3af;
           }
 
           .technical-collapsible[open] .technical-chevron {
-            transform: rotate(180deg);
+            transform: rotate(90deg);
             color: #60a5fa;
+          }
+
+          .state-summary-banner {
+            background: #182032;
+            border: 1px solid #2d3748;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+          }
+
+          .state-summary-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #f9fafb;
+            margin-bottom: 2px;
+          }
+
+          .state-summary-subtitle {
+            font-size: 11px;
+            color: #cbd5e1;
+            line-height: 1.35;
+          }
+
+          .legend-collapsible {
+            margin-top: 8px;
+            border: 1px solid #263145;
+            border-radius: 8px;
+            background: #131b2b;
+            overflow: hidden;
+          }
+
+          .legend-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 12px;
+            cursor: pointer;
+            user-select: none;
+            list-style: none;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #cbd5e1;
+            background: rgba(30, 41, 59, 0.55);
+          }
+
+          .legend-summary::-webkit-details-marker {
+            display: none;
+          }
+
+          .legend-summary:hover {
+            background: rgba(51, 65, 85, 0.65);
+          }
+
+          .legend-chevron {
+            font-size: 9px;
+            display: inline-block;
+            margin-left: auto;
+            transition: transform 0.2s ease;
+            color: #9ca3af;
+          }
+
+          .legend-collapsible[open] .legend-chevron {
+            transform: rotate(90deg);
+            color: #cbd5e1;
+          }
+
+          .legend-content {
+            padding: 8px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border-top: 1px solid #1f2937;
+            background: #0f172a;
+            font-size: 10.5px;
+            color: #cbd5e1;
+          }
+
+          .legend-row strong {
+            color: #f9fafb;
+          }
+
+          .eurlex-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            padding: 6px 16px;
+            background: #0b1220;
+            border-top: 1px solid #1f2937;
+            font-size: 10px;
+            color: #94a3b8;
+          }
+
+          .eurlex-links a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+          }
+
+          .eurlex-links a:hover {
+            text-decoration: underline;
+            color: #93c5fd;
           }
 
           .technical-content {
@@ -663,37 +828,64 @@
           </div>
 
           <div class="drawer-section">
+            <div class="state-summary-banner">
+              <div class="state-summary-label">${escapeHtml(currentDisplay.label)}</div>
+              <div class="state-summary-subtitle">${escapeHtml(currentDisplay.subtitle)}</div>
+            </div>
+
             <div class="section-heading">Legal Compliance Verdicts</div>
             <div class="verdict-list">
               <div class="verdict-card">
                 <div class="verdict-header">
-                  <span class="verdict-article">Art. 50(2) · AI Creator Marking</span>
-                  <span class="verdict-pill ${verdictBadgeClass(art50_2.status)}">${escapeHtml(art50_2.status)}</span>
+                  <span class="verdict-article-wrap">
+                    <span class="verdict-article">🔐 Art. 50(2) · AI Creator Marking</span>
+                    <a class="article-read-link" href="${explorerArt50Url}" target="_blank" rel="noopener noreferrer" title="Readable Article 50 summary (EU AI Act Explorer)">Read ↗</a>
+                  </span>
+                  <span class="verdict-pill ${verdictBadgeClass(art50_2.status)}">${escapeHtml(formatVerdictStatus(art50_2.status))}</span>
                 </div>
                 <div class="verdict-rationale">${escapeHtml(art50_2.rationale)}</div>
               </div>
 
               <div class="verdict-card">
                 <div class="verdict-header">
-                  <span class="verdict-article">Art. 50(4) · Publisher Disclosure</span>
-                  <span class="verdict-pill ${verdictBadgeClass(art50_4.status)}">${escapeHtml(art50_4.status)}</span>
+                  <span class="verdict-article-wrap">
+                    <span class="verdict-article">🏷️ Art. 50(4) · Publisher Disclosure</span>
+                    <a class="article-read-link" href="${explorerArt50Url}" target="_blank" rel="noopener noreferrer" title="Readable Article 50 summary (EU AI Act Explorer)">Read ↗</a>
+                  </span>
+                  <span class="verdict-pill ${verdictBadgeClass(art50_4.status)}">${escapeHtml(formatVerdictStatus(art50_4.status))}</span>
                 </div>
                 <div class="verdict-rationale">${escapeHtml(art50_4.rationale)}</div>
               </div>
 
               <div class="verdict-card">
                 <div class="verdict-header">
-                  <span class="verdict-article">Art. 50(5) · Clear User Visibility</span>
-                  <span class="verdict-pill ${verdictBadgeClass(art50_5.status)}">${escapeHtml(art50_5.status)}</span>
+                  <span class="verdict-article-wrap">
+                    <span class="verdict-article">👁️ Art. 50(5) · Clear User Visibility</span>
+                    <a class="article-read-link" href="${explorerArt50Url}" target="_blank" rel="noopener noreferrer" title="Readable Article 50 summary (EU AI Act Explorer)">Read ↗</a>
+                  </span>
+                  <span class="verdict-pill ${verdictBadgeClass(art50_5.status)}">${escapeHtml(formatVerdictStatus(art50_5.status))}</span>
                 </div>
                 <div class="verdict-rationale">${escapeHtml(art50_5.rationale)}</div>
               </div>
             </div>
 
+            <details class="legend-collapsible">
+              <summary class="legend-summary">
+                <span>All 4 Badge States (Legend)</span>
+                <span class="legend-chevron" aria-hidden="true">▶</span>
+              </summary>
+              <div class="legend-content">
+                <div class="legend-row">🟢 <strong>Verified AI</strong> — Verified AI signal &amp; visible disclosure label.</div>
+                <div class="legend-row">🟡 <strong>AI Label (No Proof)</strong> — Marked as AI by platform, no cryptographic metadata found.</div>
+                <div class="legend-row">🔴 <strong>Unlabeled AI</strong> — Verified AI signal detected, no visible disclosure label.</div>
+                <div class="legend-row">⚪ <strong>Unverifiable</strong> — No metadata or verifiable signal found (does not mean human-made).</div>
+              </div>
+            </details>
+
             <details class="technical-collapsible">
               <summary class="technical-summary">
                 <span class="technical-summary-title">⚙️ Technical Diagnostics · For AI Engineers</span>
-                <span class="technical-chevron">▼</span>
+                <span class="technical-chevron" aria-hidden="true">▶</span>
               </summary>
               <div class="technical-content">
                 <div class="signal-grid">
@@ -701,7 +893,7 @@
                   <span class="signal-value">${escapeHtml(c2paDisplay)}${img.claimGenerator ? ` (${escapeHtml(img.claimGenerator)})` : ''}</span>
 
                   <span class="signal-label">Platform Label:</span>
-                  <span class="signal-value">${data?.platformLabelPresent ? 'Detected ("Made with AI" / "AI info")' : 'None detected'}</span>
+                  <span class="signal-value">${data?.platformLabelPresent ? 'Detected ("AI info" / "AI content" / "Made with AI")' : 'None detected'}</span>
 
                   <span class="signal-label">Token Count:</span>
                   <span class="signal-value">${escapeHtml(tokenDisplay)}</span>
@@ -714,6 +906,13 @@
                 </div>
               </div>
             </details>
+          </div>
+
+          <div class="eurlex-links">
+            <span>Official Sources:</span>
+            <a href="${guidelinesOpUrl}" target="_blank" rel="noopener noreferrer">Art. 50 Guidelines (C/2026/6005)</a>
+            <span aria-hidden="true">·</span>
+            <a href="${aiActOpUrl}" target="_blank" rel="noopener noreferrer">AI Act (Reg. 2024/1689)</a>
           </div>
 
           <div class="drawer-footer">
@@ -741,30 +940,8 @@
         };
       }
 
-      const techDetails = this._shadow.querySelector('.technical-collapsible');
-      if (techDetails) {
-        techDetails.addEventListener('mouseenter', () => {
-          if (!techDetails.hasAttribute('data-pinned')) {
-            techDetails.open = true;
-          }
-        });
-        techDetails.addEventListener('mouseleave', () => {
-          if (!techDetails.hasAttribute('data-pinned')) {
-            techDetails.open = false;
-          }
-        });
-        const summary = techDetails.querySelector('.technical-summary');
-        if (summary) {
-          summary.addEventListener('click', () => {
-            if (techDetails.hasAttribute('data-pinned')) {
-              techDetails.removeAttribute('data-pinned');
-            } else {
-              techDetails.setAttribute('data-pinned', 'true');
-              techDetails.open = true;
-            }
-          });
-        }
-      }
+      // Both accordions (Legend and Technical Diagnostics) use native <details>
+      // click / Enter / Space toggling and start collapsed by default (no hover auto-expand).
 
       const closeBtn = this._shadow.querySelector('.drawer-close');
       if (closeBtn) {

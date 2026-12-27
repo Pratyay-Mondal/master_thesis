@@ -1,10 +1,10 @@
-# Peer Usability & UX Evaluation Documentation: Stakeholder Feedback and UI Iteration Log
+# Peer Usability & UX Evaluation Documentation: Stakeholder Feedback and `v1.2-ux` Iteration Log
 
 **Thesis Title:** *AI Transparency in the Wild: Bridging Technical Provenance and Legal Compliance under the EU AI Act on Social Media Platforms*  
 **Author:** Pratyay Mondal · M.Sc. Artificial Intelligence  
 **Institution:** Faculty of Applied Computer Sciences and Humanities, Technical University of Applied Sciences Würzburg-Schweinfurt (THWS)  
 **Supervisors:** Prof. Dr. Markus Oermann (Primary Supervisor), Prof. Dr. Ivan Yamshchikov (Secondary Supervisor)  
-**Evaluation Track:** Qualitative Peer Usability & UX Validation (`FR-04` / EU AI Act Article 50(5))  
+**Evaluation Track:** Qualitative Peer Usability & UX Validation (`FR-04` / EU AI Act Article 50(5)) · Release **`v1.2-ux`** (`1.2.0`)  
 **License:** Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)  
 
 ---
@@ -27,92 +27,100 @@ Full License Legal Code: https://creativecommons.org/licenses/by-nc/4.0/legalcod
 
 ---
 
-## 1. Evaluation Overview & Separation from Quantitative Empirical Audit
+## 1. Evaluation Overview, Privacy Audit & Scope Boundary
 
-Upon supervisor recommendation (Prof. Dr. Markus Oermann), this document captures structured human-factors, comprehension, and usability feedback from peers and colleagues interacting with the **AI Transparency & Provenance Validator** browser extension.
+Upon supervisor recommendation (Prof. Dr. Markus Oermann), this document compiles exploratory usability and comprehension feedback from **$n = 8$ anonymized student and peer participants (`P1`–`P8`)** evaluating the **AI Transparency & Provenance Validator** browser extension, together with the resulting presentation-layer refinements shipped in **`v1.2-ux`**.
 
-- **Governing Protocol:** All sessions follow the standardized 15-minute think-aloud protocol, 4 hands-on tasks, and 5-item Likert instrument specified in [`month_4_thesis/PEER_USABILITY_PROTOCOL.md`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/PEER_USABILITY_PROTOCOL.md).
-- **Strict Scope Boundary:** Qualitative peer usability results complement Chapter 4 (`§4.5`) by validating **Article 50(5) user-facing clarity** (`FR-04`). They are maintained separately from the frozen **`v1.0-thesis`** quantitative dataset ($N = 12$ controlled ground-truth items; $N = 144$ live Meta ecosystem feed audit in [`month_3_evaluation/results/EMPIRICAL_SUMMARY.md`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/EMPIRICAL_SUMMARY.md)). Any UI refinements motivated by participant feedback are tagged explicitly as **`v1.1-ux`**.
+- **Governing Protocol:** [`month_4_thesis/PEER_USABILITY_PROTOCOL.md`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/PEER_USABILITY_PROTOCOL.md)
+- **Raw Session Notes:** [`month_4_thesis/peer_feedback/raw_peer_feedback_P1_P8.md`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/peer_feedback/raw_peer_feedback_P1_P8.md)
+- **Structured Dataset & Reproducible Script:** [`peer_feedback_structured.json`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/peer_feedback/peer_feedback_structured.json) · [`analyze_peer_feedback.py`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/peer_feedback/analyze_peer_feedback.py) · [`fig4_peer_usability_summary.png`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/peer_feedback/fig4_peer_usability_summary.png)
+- **Privacy / GDPR Audit:** Zero direct PII (no names, emails, phone numbers, matriculation IDs, or personal usernames) appears in the raw or compiled records. Participants are identified solely as `P1`–`P8`.
+- **Frozen Research Boundary:** Internal compliance enums (`VERIFIED`, `PLATFORM_TAGGED`, `UNDISCLOSED_AI`, `NO_SIGNAL`), EU AI Act rule logic, entropy thresholds, telemetry schemas, and all empirical feed logs—Wave 1 `v1.0-thesis` (`N = 12` mock, `N = 144` live; [`results/EMPIRICAL_SUMMARY.md`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/EMPIRICAL_SUMMARY.md)) and Wave 2 `v1.1-detection` (`N = 1,272` live; [`WAVE_2_EMPIRICAL_ADDENDUM.md`](file:///Users/pratyay/Documents/THWS/thesis/documentation/WAVE_2_EMPIRICAL_ADDENDUM.md))—remain strictly unaltered.
 
----
-
-## 2. Table 1: Anonymized Participant Cohort Registry (`P1`–`P8`)
-
-*(GDPR Article 5(1)(c) compliant: zero PII, names, or contact details stored. Populate rows as sessions are conducted.)*
-
-| Participant ID | Domain Background | Technical Literacy | Test Environment (Mock + Live Feed) | Session Date | Consent Verified |
-|:---:|:---|:---:|:---|:---:|:---:|
-| **`P1`** | *e.g., M.Sc. AI / ML Engineering* | Technical | Chromium · Mocks (`FB/IG/WA`) + Live Feed | *YYYY-MM-DD* | [ ] Yes |
-| **`P2`** | *e.g., Software Engineer / Web Dev* | Technical | Chromium · Mocks (`FB/IG/WA`) + Live Feed | *YYYY-MM-DD* | [ ] Yes |
-| **`P3`** | *e.g., Data Science / NLP Researcher* | Technical | Chromium · Mocks (`FB/IG/WA`) + Live Feed | *YYYY-MM-DD* | [ ] Yes |
-| **`P4`** | *e.g., Cybersecurity / Applied CS* | Technical | Chromium · Mocks (`FB/IG/WA`) + Live Feed | *YYYY-MM-DD* | [ ] Yes |
-| **`P5`** | *e.g., Law / EU Regulatory Policy* | Non-Technical | Chromium · Mocks (`FB/IG/WA`) + Live Feed | *YYYY-MM-DD* | [ ] Yes |
-| **`P6`** | *e.g., Business / Digital Marketing* | Non-Technical | Chromium · Mocks (`FB/IG/WA`) + Live Feed | *YYYY-MM-DD* | [ ] Yes |
-| **`P7`** | *e.g., Humanities / Communications* | Non-Technical | Chromium · Mocks (`FB/IG/WA`) + Live Feed | *YYYY-MM-DD* | [ ] Yes |
-| **`P8`** | *e.g., Everyday Social Media User* | Non-Technical | Chromium · Mocks (`FB/IG/WA`) + Live Feed | *YYYY-MM-DD* | [ ] Yes |
+> [!IMPORTANT]
+> **Qualitative Verbal Assessments (No Fabricated Numeric Likert Scores):**  
+> Although the session template prompted for 1–5 ratings, `raw_peer_feedback_P1_P8.md` recorded **qualitative verbal assessments** (e.g., `"Yes, easy."`, `"Average."`, `"Not quite."`) rather than numeric integers. No numeric Mean, SD, or IQR scores are fabricated from text; Table 2 reports transparent counts out of `n = 8` via [`analyze_peer_feedback.py`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/peer_feedback/analyze_peer_feedback.py).
 
 ---
 
-## 3. Table 2: Quantitative Likert Score Summary (1–5 Scale)
+## 2. Table 1: Anonymized Participant Cohort (`P1`–`P8`) & Verbatim Responses
 
-*(Scale: `1 = Strongly Disagree`, `2 = Disagree`, `3 = Neutral`, `4 = Agree`, `5 = Strongly Agree`. Populate per-cohort summary statistics after completing `P1`–`P8`.)*
+*(Actual cohort composition: **Technical AI/CS (`n = 3`):** `P1`, `P2`, `P4`; **Interdisciplinary / Non-CS (`n = 5`):** `P3`, `P5`, `P6`, `P7`, `P8`. Session dates and written consent checkboxes were `[Not Recorded]` in the raw notes.)*
 
-| Likert Item | Evaluation Construct | Technical Peers (`P1`–`P4`)<br>Mean · Median (IQR) | Non-Technical Peers (`P5`–`P8`)<br>Mean · Median (IQR) | Overall Cohort ($n = 6\text{–}8$)<br>Mean · Median (IQR) |
-|:---:|:---|:---:|:---:|:---:|
-| **Q1** | Plain-English Legal Verdict Clarity | *TBD* | *TBD* | *TBD* |
-| **Q2** | Comprehension of `⚪ Unverifiable` vs. `🔴 Undisclosed AI` | *TBD* | *TBD* | *TBD* |
-| **Q3** | Visual Non-Intrusiveness in Feeds | *TBD* | *TBD* | *TBD* |
-| **Q4** | Progressive-Disclosure Drawer Ergonomics | *TBD* | *TBD* | *TBD* |
-| **Q5** | Perceived Trust & Real-World Usefulness | *TBD* | *TBD* | *TBD* |
-| **Composite** | **Mean Across All 5 UX Dimensions** | ***TBD*** | ***TBD*** | ***TBD*** |
-
-### Raw Participant Rating Matrix (Scratch Log)
-
-| Participant ID | Stratum | Q1 (Clarity) | Q2 (`⚪` vs `🔴`) | Q3 (Non-Intrusive) | Q4 (Drawer UX) | Q5 (Trust/Utility) |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| `P1` | Technical | — | — | — | — | — |
-| `P2` | Technical | — | — | — | — | — |
-| `P3` | Technical | — | — | — | — | — |
-| `P4` | Technical | — | — | — | — | — |
-| `P5` | Non-Technical | — | — | — | — | — |
-| `P6` | Non-Technical | — | — | — | — | — |
-| `P7` | Non-Technical | — | — | — | — | — |
-| `P8` | Non-Technical | — | — | — | — | — |
+| ID | Domain / Degree | Cohort | OS / Browser | Comprehension Check (Verbatim) | Q1: Verdict Clarity | Q2: `⚪` vs. `🔴` Clarity | Q3: Non-Intrusive | Q4: Layout (Legal Top, Tech Below) | Q5: Trust & Usefulness |
+|:---:|:---|:---:|:---|:---|:---|:---|:---|:---|:---|
+| **`P1`** | PhD in AI (Completed Master in AI) | Technical AI/CS | Chrome on Linux | `Almost Yes` | Yes, easy. | Yes, clear. | Not a problem, but he can ignore it while seeing the posts. | Yes, ok, no problem. | Yes, I would like to use if you detect precisely. |
+| **`P2`** | Master in AI | Technical AI/CS | Chrome on macOS | `Completely distinguished` | Yes. | Yes, perfectly. | Fine for me. | Yes, it is good. | If the system gives good result then he will use it. However, it has only 2 types of badges and these are redundant, so he will lose believe and would not use it. |
+| **`P3`** | Full-time Civil Engineer | Interdisciplinary / Non-CS | Chrome on Windows | `Needed hint` | Average. | Not quite. | When we don't have any idea about the badges, then it could be a distraction while scrolling. | Yes, good. | Yes, if it is available for everyone and helps. |
+| **`P4`** | Full-time Full-Stack Developer (B.Eng. CS) | Technical AI/CS | Chrome on Linux | `Needed hint, confusing at the first glance` | Average clear when read 2 times. | Yes. | Not a problem. | Yes, fine. | He would try to see how this works, if works well then he will use. |
+| **`P5`** | Digitale Gesellschaft (B.Sc.) | Interdisciplinary / Non-CS | Chrome on Windows | `Mostly Yes` | Yes, almost perfect. | Average clear. | Not really a problem while scrolling. | Yes, fine. | Yes, to catch AI generated images. |
+| **`P6`** | Nachhaltige Energiesysteme (B.Eng.) | Interdisciplinary / Non-CS | Chrome on macOS | `Little bit only` | Yes | Clear after explaining both terms. | Okay, no problem. | Yes, good for non-technical users. | If the Government approves, then yes. |
+| **`P7`** | Bachelor in Chemistry | Interdisciplinary / Non-CS | Chrome on Windows | `Moderately but mostly not` | Yes, easy. | When explained, then it became easy. | The grey badge is fine but the other badges are little problematic. | Yes, makes sense. | Yes, to detect the AI contents, especially when the publisher did not disclose the content made with AI. |
+| **`P8`** | PhD Law student | Interdisciplinary / Non-CS | Chrome on macOS | `Mostly Yes` | Yes, Very clear. | After reading the pop up, it is clear but not before. | Ok, no problem. | Yes, very good especially for old people. | Yes, it is important to detect as after AI made significant progress it is difficult to understand in bare eyes. |
 
 ---
 
-## 4. Table 3: Qualitative Feedback & Design Iteration Log
+## 3. Table 2: Qualitative Sentiment Coding Summary (Counts / `n = 8`)
 
-*(Document every concrete observation from Tasks 1–4 and the 3 open-ended UX prompts, along with whether the fix was applied cleanly as `v1.1-ux` without altering detection logic or deferred to Chapter 6 Future Work.)*
+| Construct | Technical AI/CS (`n = 3`)<br>Pos / Cond / Uncl | Interdisciplinary / Non-CS (`n = 5`)<br>Pos / Cond / Uncl | Overall (`n = 8`)<br>Positive / Clear | Overall (`n = 8`)<br>Conditional / After Explanation | Overall (`n = 8`)<br>Unclear / Needs Improvement |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| **First-Glance Distinction (`⚪` vs. `🔴`, no hint)** | 1 Full, 1 Mostly, 1 Hint | 0 Full, 2 Mostly, 3 Hint | **1/8 (12.5%)** Completely | **3/8 (37.5%)** Mostly / Almost | **4/8 (50.0%)** Needed hint / unclear |
+| **Q1: Legal Verdicts Easy to Understand** | 2 / 1 / 0 | 4 / 1 / 0 | **6/8 (75.0%)** | 2/8 (25.0%) | 0/8 (0.0%) |
+| **Q2: `⚪ Unverifiable` vs. `🔴 Unlabeled AI` Clear** | 3 / 0 / 0 | 0 / 4 / 1 | **3/8 (37.5%)** | 4/8 (50.0%) | 1/8 (12.5%) |
+| **Q3: Feed Badges Non-Intrusive While Scrolling** | 3 / 0 / 0 | 3 / 2 / 0 | **6/8 (75.0%)** | 2/8 (25.0%) | 0/8 (0.0%) |
+| **Q4: Top-to-Bottom Drawer Layout** | 3 / 0 / 0 | 5 / 0 / 0 | **8/8 (100.0%)** | 0/8 (0.0%) | 0/8 (0.0%) |
+| **Q5: Trust & Willingness to Use** | 0 / 3 / 0 | 3 / 2 / 0 | **3/8 (37.5%)** | 5/8 (62.5%) | 0/8 (0.0%) |
 
-| Entry ID | Participant ID | UI Component | Observation / Suggestion | Action Taken | Engineering / Thesis Rationale |
+**Key Quantitative Takeaways from `n = 8`:**
+- **Q4 Layout Validation (`8/8`, 100.0% Positive):** Every participant across both cohorts endorsed putting plain-English legal verdicts above collapsed technical diagnostics.
+- **First-Glance Terminology Gap (`1/8` completely, `3/8` mostly/almost, `4/8` needed hint/unclear):** Confirmed the need to replace `"Platform Tagged"` and `"Undisclosed AI"` with clearer user-facing labels and native hover tooltips (`v1.2-ux`).
+
+---
+
+## 4. Table 3: Feedback-to-Action Traceability Matrix (`v1.2-ux`)
+
+| ID | Participant(s) | UI / System Area | Feedback / Observation | Status | Engineering / Legal Rationale |
 |:---:|:---:|:---|:---|:---:|:---|
-| **UX-01** | *e.g., P5* | `<ai-transparency-badge>` | *Sample row — replace with live session note* | *`Implemented in v1.1-ux` / `Deferred to Future Work`* | *Document exact change (e.g., CSS contrast, copy clarity) or reason for deferral.* |
-| **UX-02** | — | `<ai-audit-drawer>` | — | — | — |
-| **UX-03** | — | Technical Rollover Panel | — | — | — |
-| **UX-04** | — | Platform Header Fit (`FB/IG/WA`) | — | — | — |
+| **UX-01** | `P1`, `P2`, `P4`, `P5`, `P6`, `P8` *(+ `P7`)* | Feed Pills (`badge_component.js`) | **6/8** criticized `"Platform Tagged"` (e.g., `P2`: *"Marked as AI, but no Metadata found"*); **4/8** flagged `"Undisclosed AI"`; `P7` asked for simpler names across all badges. | **`Implemented in v1.2-ux`** | Renamed user-facing labels only (internal enums unchanged): `PLATFORM_TAGGED` → **`AI Label (No Proof)`**, `UNDISCLOSED_AI` → **`Unlabeled AI`**, `VERIFIED` → **`Verified AI`**, `NO_SIGNAL` → **`Unverifiable`**, each with plain-English drawer subtitles. |
+| **UX-02** | `P3`, `P4`, `P6`, `P7`, `P8` | Feed Pills (`badge_component.js`) | First-time distraction / ambiguity before learning badge meanings. | **`Implemented in v1.2-ux`** | Added concise native `title` (and `aria-label`) hover tooltips explaining every state immediately without adding extra screen clutter. |
+| **UX-03** | `P4` | Drawer (`drawer_component.js`) | Popup font could be improved using clean sans-serif typography. | **`Implemented in v1.2-ux`** | Applied explicit `font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;` inside Shadow DOM. |
+| **UX-04** | `P1` | Drawer (`drawer_component.js`) | Add emojis/icons beside the 3 EU AI Act articles for faster comprehension. | **`Implemented in v1.2-ux`** | Added inline icons without external image files: `🔐 Art. 50(2)`, `🏷️ Art. 50(4)`, `👁️ Art. 50(5)`. |
+| **UX-05** | `P5` | Technical Toggle (`drawer_component.js`) | Right-align the expandable breakdown toggle like a `"Play"` button. | **`Implemented in v1.2-ux`** | Right-aligned `▶` chevron (`margin-left: auto`), rotating cleanly to `▼` (90°) when expanded. |
+| **UX-06** | `P2` | Drawer (`drawer_component.js`) | Observing only 2 badge types on live feeds reduced perceived credibility (*"only 2 types of badges and these are redundant"*). | **`Implemented in v1.2-ux`** *(UI)* / **Ch. 4 Finding** | Reflects real-world C2PA stripping (`515/515` live images stripped across Waves 1–2; `16.95%` public FB+IG labels in Wave 2), **not** a bug. Added collapsible **All 4 Badge States (Legend)** inside the drawer so users see all four states exist. |
+| **UX-07** | `P2` | Drawer Footer (`drawer_component.js`) | Place clickable EU AI Act article numbers at bottom-right linking to official text. | **`Implemented in v1.2-ux`** | Added `Art. 50(2)`, `Art. 50(4)`, `Art. 50(5)` links (`target="_blank" rel="noopener noreferrer"`) to EUR-Lex (`CELEX:02024R1689-20260727`). |
+| **UX-08** | `P2` | Idle Viewport Scan (`content_script.js`) | Extension sometimes stayed idle / stopped scanning above-the-fold posts if user did not scroll. | **`Implemented in v1.2-ux`** | Added lightweight throttled viewport checks (`1000ms`, `2500ms`, `4000ms`) that queue and inspect visible unscanned containers with zero duplicate badges and automatic timer cleanup on teardown. |
+| **UX-09** | `P6` | Trust & Governance | *"If the Government approves, then yes."* | **`Deferred to Ch. 6 Future Work`** *(Analyzed in Ch. 5)* | Highlights an institutional trust gap relevant to EU AI Act governance: end-user adoption depends on certified/audited oversight (Chapter 5 Stakeholder Framework). |
+| **UX-10** | `P2` | Epistemic Classification | Add a `"Human Content"` badge (*"as there are real contents too"*). | **`Rejected (Epistemic / Legal Rationale)`** | Provenance absence is **not** proof of human authorship. Labeling unverifiable media `"Human Content"` creates false epistemic reassurance and contradicts C2PA UX best practices. |
+| **UX-11** | `P1` | Badge Placement | Move badges below Like / Share buttons instead of post header. | **`Rejected (Epistemic / Legal Rationale)`** | Violates **Art. 50(5)** first-exposure clarity on tall social posts where footer buttons fall below the fold before viewers consume the media. |
+| **UX-12** | `P2` | Detection Scope | Train/add an ML AI-content classifier & extend auditing to AI-generated video. | **`Deferred to Ch. 6 Future Work`** | Art. 50(2) mandates deterministic creator marking/watermarking rather than probabilistic black-box guessing; ML classifiers and video frame pipelines belong in future work. |
+| **UX-13** | `P7` | Localization (i18n) | Support multiple languages for non-English readers. | **`Deferred to Ch. 6 Future Work`** | Valid EU-wide accessibility enhancement; outside single-semester prototype scope. |
 
 ---
 
-## 5. Defense Q&A Talking Points: Validating Progressive-Disclosure UI (`FR-04`)
+## 5. Response to `P2`'s Epistemic Question: *"Why Bother With AI-Generated Content in an Era of AI Floods?"*
 
-Use the structured points below when defending the UI design and qualitative methodology during the THWS colloquium:
+Participant `P2` raised a foundational defense question: ***"Why bothered with AI generated content? There are many AI contents and we are living with AI floods."***
 
-1. **Why Split Technical vs. Non-Technical Participants?**  
-   EU AI Act Article 50(5) requires transparency information to be clear and distinguishable to *natural persons* (everyday consumers), while regulatory compliance auditors and AI engineers need verifiable machine-readable evidence (`c2paStatus`, $T$, $H_2$, $z$-score). Stratifying participants into Technical (`P1`–`P4`) and Non-Technical (`P5`–`P8`) cohorts directly tests whether a single interface bridges both stakeholder groups without sacrificing comprehensibility or engineering depth.
+The thesis addresses this directly through EU statutory law, platform accountability, and epistemic realism:
+1. **Statutory Mandate & Risk Context (EU AI Act, `Regulation (EU) 2024/1689`):** Ubiquity of synthetic media is precisely *why* **Article 50** establishes baseline transparency duties across the EU—not to ban AI content or censor benign memes, but to mitigate deception, impersonation, deepfake manipulation, and erosion of public discourse (see **Recitals 120, 132–134, and 136**).
+2. **Enforceable Multi-Actor Obligations:**
+   - **Art. 50(2) (Providers):** Must embed machine-readable, effective, interoperable, robust, and reliable markings in synthetic outputs (general application **2 August 2026**; transitional deadline **2 December 2026** for pre-existing generative systems under `Regulation (EU) 2026/1744`).
+   - **Art. 50(4) (Deployers):** Must visibly disclose deepfakes and public-interest AI text—even when upstream metadata is missing—and **interacts with platform duties under the Digital Services Act (`Regulation (EU) 2022/2065`)** for Very Large Online Platforms (VLOPs).
+   - **Art. 50(5) (First-Exposure Visibility):** Information must be provided clearly and distinguishably at the moment of first exposure.
+3. **Material Non-Compliance Penalties:** Violations of Article 50 transparency obligations carry administrative fines of up to **€15 million or 3% of global annual turnover** (Art. 99(4), whichever is higher).
+4. **Scope Nuance — Art. 2(10) Personal Non-Professional Exclusion vs. Continuing Provider Duty (`OJ C/2026/6005`):** Under **Article 2(10)**, everyday private individuals sharing AI content for purely *personal, non-professional* activity are excluded from **Art. 50(4)** deployer obligations—yet as clarified in the European Commission's Article 50 Guidelines (`C(2026) 5054 final`, published in the Official Journal as **`OJ C/2026/6005`**, 12 November 2026), **the upstream Art. 50(2) provider marking duty continues unabated**. Measuring whether those statutory signals survive real-world social feeds is therefore a concrete legal-compliance audit, not an attempt to police ordinary human speech.
 
-2. **Why Did We Reverse the Drawer Hierarchy & Add Hover-Rollover Progressive Disclosure?**  
-   Following supervisor review, `<ai-audit-drawer>` places plain-English legal verdicts (Art. 50(2), 50(4), 50(5)) at the top of the $440\text{px}$ panel and tucks statistical/cryptographic telemetry inside a collapsible rollover section at the bottom (`details.technical-collapsible`). Peer usability testing directly validates **Q1** (verdict clarity) and **Q4** (progressive-disclosure ergonomics), confirming that non-technical readers are not overwhelmed by jargon (`JUMBF`, `H_2`, `z-score`) while technical peers can inspect raw metrics on demand.
+---
 
-3. **How Was Epistemic Safety (`⚪ Unverifiable`) Validated With Users?**  
-   Because $75.69\%$ ($109/144$) of live captions fall below the $50$-token watermarking threshold, mislabeling short captions as *"Human"* or *"No AI"* would create dangerous false confidence. **Q2** specifically verifies whether everyday users correctly understand `⚪ Unverifiable` as *"insufficient evidence to verify"* rather than *"confirmed human-authored"*, aligning with C2PA UX guidance.
+## 6. Exploratory Limitations (Colloquium Q&A)
 
-4. **Did Any UX Tweaks (`v1.1-ux`) Invalidate the Frozen `v1.0-thesis` Empirical Benchmark?**  
-   No. Any refinements logged in Table 3 (`v1.1-ux`) strictly concern **visual presentation, wording, or CSS ergonomics** inside [`badge_component.js`](file:///Users/pratyay/Documents/THWS/thesis/month_2_engineering/src/ui/badge_component.js) and [`drawer_component.js`](file:///Users/pratyay/Documents/THWS/thesis/month_2_engineering/src/ui/drawer_component.js). The underlying detection, gating, and legal-mapping modules (`jumbf_scanner.js`, `text_analyzer.js`, `compliance_engine.js`) and all $N = 12$ / $N = 144$ empirical logs remain untouched and frozen at `v1.0-thesis`.
+- **Small convenience sample (`n = 8`):** Exploratory qualitative UX evaluation—not a statistically powered HCI trial.
+- **Verbal vs. numeric ratings:** Raw notes captured descriptive verbal responses rather than numeric 1–5 Likert integers.
+- **Cohort imbalance (`3` Technical / `5` Interdisciplinary):** Reflects actual participant backgrounds (`P3` Civil Engineer, `P4` Full-Stack Developer).
 
 ---
 
 ```
-Document maintained under documentation/PEER_FEEDBACK_DOCUMENTATION.md
-THWS Master's Thesis Qualitative UX Evaluation Workspace
+Document updated for release v1.2-ux · documentation/PEER_FEEDBACK_DOCUMENTATION.md
+THWS Master's Thesis Qualitative UX Evaluation Workspace · CC BY-NC 4.0
 ```

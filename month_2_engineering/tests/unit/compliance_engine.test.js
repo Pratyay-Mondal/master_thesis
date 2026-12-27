@@ -11,8 +11,9 @@ globalThis.AITransparency = globalThis.AITransparency || {};
 await import('../../src/modules/compliance_engine.js');
 await import('../../src/ui/drawer_component.js');
 await import('../../src/ui/badge_component.js');
+await import('../../src/content/ui_injector.js');
 
-const { ComplianceEngine, BadgeComponent, DrawerComponent } = globalThis.AITransparency;
+const { ComplianceEngine, BadgeComponent, DrawerComponent, UIInjector } = globalThis.AITransparency;
 
 test('ComplianceEngine: EU AI Act Article 50 Legal-Technical Matrix (FR-03)', async (t) => {
   await t.test('Case 1 (Verified): Valid C2PA + Platform Label -> All Articles COMPLIANT & VERIFIED pill', () => {
@@ -114,10 +115,24 @@ test('Web Components: <ai-transparency-badge> & <ai-audit-drawer> Structure (FR-
 
     assert.ok(fakeShadow.innerHTML.includes('65 est. tokens'));
     assert.ok(fakeShadow.innerHTML.includes('z = 3.850'));
-    assert.ok(fakeShadow.innerHTML.includes('Art. 50(2) · AI Creator Marking'));
-    assert.ok(fakeShadow.innerHTML.includes('Art. 50(4) · Publisher Disclosure'));
-    assert.ok(fakeShadow.innerHTML.includes('Art. 50(5) · Clear User Visibility'));
-    assert.ok(fakeShadow.innerHTML.includes('COMPLIANT'));
+    assert.ok(fakeShadow.innerHTML.includes('🔐 Art. 50(2) · AI Creator Marking'));
+    assert.ok(fakeShadow.innerHTML.includes('🏷️ Art. 50(4) · Publisher Disclosure'));
+    assert.ok(fakeShadow.innerHTML.includes('👁️ Art. 50(5) · Clear User Visibility'));
+    assert.ok(fakeShadow.innerHTML.includes("font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;"));
+    assert.ok(fakeShadow.innerHTML.includes('All 4 Badge States (Legend)'));
+    assert.ok(fakeShadow.innerHTML.includes('AI Label (No Proof)'));
+    assert.ok(fakeShadow.innerHTML.includes('Unlabeled AI'));
+    assert.ok(fakeShadow.innerHTML.includes('▶'));
+    assert.ok(fakeShadow.innerHTML.includes('https://artificialintelligenceact.eu/article/50/'));
+    assert.ok(fakeShadow.innerHTML.includes('Read ↗'));
+    assert.ok(fakeShadow.innerHTML.includes('Art. 50 Guidelines (C/2026/6005)'));
+    assert.ok(fakeShadow.innerHTML.includes('https://op.europa.eu/en/publication-detail/-/publication/caabe0cd-de39-11f1-ba80-01aa75ed71a1/language-en'));
+    assert.ok(fakeShadow.innerHTML.includes('AI Act (Reg. 2024/1689)'));
+    assert.ok(fakeShadow.innerHTML.includes('https://op.europa.eu/en/publication-detail/-/publication/b1730fb2-8f1c-11f1-9262-01aa75ed71a1'));
+    assert.ok(fakeShadow.innerHTML.includes('>Compliant<'));
+    assert.ok(!fakeShadow.innerHTML.includes('>COMPLIANT<'));
+    assert.ok(!fakeShadow.innerHTML.includes('<details class="technical-collapsible" open'));
+    assert.ok(!fakeShadow.innerHTML.includes('<details class="legend-collapsible" open'));
     assert.ok(fakeShadow.innerHTML.includes('technical-collapsible'));
     assert.ok(fakeShadow.innerHTML.includes('Export Session JSON'));
     assert.equal(typeof DrawerComponent.exportSessionAuditLog, 'function');
@@ -130,16 +145,17 @@ test('Web Components: <ai-transparency-badge> & <ai-audit-drawer> Structure (FR-
     assert.ok(legalIndex < techIndex, 'Legal Compliance Verdicts must appear at TOP, above Technical Diagnostics');
   });
 
-  await t.test('AiTransparencyBadge resolves simplified, jargon-free pill labels without raw stats', () => {
+  await t.test('AiTransparencyBadge resolves simplified, jargon-free v1.2-ux pill labels and tooltips without raw stats', () => {
     const badge = new BadgeComponent();
 
-    // 1. Undisclosed AI: returns clean label without raw z-score
+    // 1. Undisclosed AI: returns clean "Unlabeled AI" label without raw z-score
     badge.complianceData = ComplianceEngine.evaluateCompliance(
       null,
       { status: 'WATERMARK_DETECTED', tokenCount: 75, zScore: 4.8, pValue: 0.000001, isWatermarked: true },
       false
     );
-    assert.equal(badge.resolvePillLabel('UNDISCLOSED_AI'), '🔴 Undisclosed AI');
+    assert.equal(badge.resolvePillLabel('UNDISCLOSED_AI'), '🔴 Unlabeled AI');
+    assert.ok(badge.resolveTooltip('UNDISCLOSED_AI').includes('no visible disclosure label'));
 
     // 2. Verified AI (C2PA): returns clean verified label
     badge.complianceData = ComplianceEngine.evaluateCompliance(
@@ -147,15 +163,17 @@ test('Web Components: <ai-transparency-badge> & <ai-audit-drawer> Structure (FR-
       null,
       true
     );
-    assert.equal(badge.resolvePillLabel('VERIFIED'), '🟢 Verified (C2PA)');
+    assert.equal(badge.resolvePillLabel('VERIFIED'), '🟢 Verified AI');
+    assert.ok(badge.resolveTooltip('VERIFIED').includes('C2PA'));
 
-    // 3. Platform Tagged: clean label
+    // 3. Platform Tagged: clean "AI Label (No Proof)" label
     badge.complianceData = ComplianceEngine.evaluateCompliance(
       { c2paStatus: 'STRIPPED', platformLabel: true },
       null,
       true
     );
-    assert.equal(badge.resolvePillLabel('PLATFORM_TAGGED'), '🟡 Platform Tagged');
+    assert.equal(badge.resolvePillLabel('PLATFORM_TAGGED'), '🟡 AI Label (No Proof)');
+    assert.ok(badge.resolveTooltip('PLATFORM_TAGGED').includes('no cryptographic metadata found'));
 
     // 4. Micro-span / Insufficient length: returns human-friendly "Unverifiable" without token count
     badge.complianceData = ComplianceEngine.evaluateCompliance(
@@ -164,6 +182,99 @@ test('Web Components: <ai-transparency-badge> & <ai-audit-drawer> Structure (FR-
       false
     );
     assert.equal(badge.resolvePillLabel('NO_SIGNAL'), '⚪ Unverifiable');
+    assert.ok(badge.resolveTooltip('NO_SIGNAL').includes('does not mean human-made'));
+
+    // 5. Fallback UIInjector Shadow DOM renderer stays in sync with v1.2-ux labels & tooltips
+    const fakeWrapper = { innerHTML: '', querySelector: () => null };
+    const fakeShadow = { querySelector: () => null };
+    UIInjector.renderComplianceBadge(
+      fakeWrapper,
+      fakeShadow,
+      ComplianceEngine.evaluateCompliance({ c2paStatus: 'STRIPPED', platformLabel: true }, null, true)
+    );
+    assert.ok(fakeWrapper.innerHTML.includes('🟡 AI Label (No Proof)'));
+    assert.ok(fakeWrapper.innerHTML.includes('title="AI Label (No Proof): Marked as AI by platform, but no cryptographic metadata found."'));
+  });
+
+  await t.test('ContentScriptCoordinator scans above-the-fold queued posts without scroll events', async () => {
+    const prevWindow = globalThis.window;
+    const prevDoc = globalThis.document;
+    const prevChrome = globalThis.chrome;
+    const prevIO = globalThis.IntersectionObserver;
+    const prevMO = globalThis.MutationObserver;
+    const prevNode = globalThis.Node;
+
+    const handled = [];
+    const attrs = new Map();
+    const fakeVisiblePost = {
+      getAttribute: (k) => attrs.get(k) || null,
+      setAttribute: (k, v) => attrs.set(k, v),
+      getBoundingClientRect: () => ({ top: 40, bottom: 240, width: 400, height: 200 }),
+      querySelector: () => null,
+      closest: () => null,
+      parentElement: null
+    };
+
+    const fakeRoot = {
+      querySelectorAll: () => [fakeVisiblePost]
+    };
+
+    globalThis.window = {
+      innerHeight: 900,
+      location: { href: 'https://www.facebook.com/', protocol: 'https:', hostname: 'www.facebook.com', pathname: '/' },
+      addEventListener: () => {},
+      AITransparency: {
+        PlatformAdapters: {
+          PLATFORMS: { UNKNOWN: 'unknown', FACEBOOK: 'facebook' },
+          detectPlatform: () => 'facebook',
+          queryUninspectedPosts: () => (attrs.has('data-ai-transparency-queued') ? [] : [fakeVisiblePost]),
+          getAnchorElement: () => null,
+          detectPlatformNativeLabel: () => false,
+          extractMediaElements: () => []
+        },
+        UIInjector: {
+          mountComplianceBadge: () => null,
+          injectBadge: () => null
+        }
+      }
+    };
+    globalThis.document = {
+      readyState: 'loading',
+      body: fakeRoot,
+      documentElement: fakeRoot,
+      addEventListener: () => {}
+    };
+    globalThis.chrome = { runtime: { id: 'test-id', getManifest: () => ({}) } };
+    globalThis.IntersectionObserver = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+    globalThis.MutationObserver = class {
+      observe() {}
+      disconnect() {}
+    };
+    globalThis.Node = { ELEMENT_NODE: 1 };
+
+    try {
+      await import('../../src/content/content_script.js?t=idle-scan');
+      const coord = globalThis.window.AITransparency.coordinator;
+      coord.initIntersectionObserver();
+      coord.handleVisiblePost = (el) => handled.push(el);
+      coord.scanExistingPosts();
+      assert.equal(handled.length, 1, 'Expected initial viewport scan to process visible post without scroll events');
+      assert.equal(attrs.get('data-ai-transparency-inspected'), 'true');
+      coord.scanExistingPosts();
+      assert.equal(handled.length, 1, 'Expected second scan to skip already-inspected post (zero duplicates)');
+      coord.teardownObservers();
+    } finally {
+      globalThis.window = prevWindow;
+      globalThis.document = prevDoc;
+      globalThis.chrome = prevChrome;
+      globalThis.IntersectionObserver = prevIO;
+      globalThis.MutationObserver = prevMO;
+      globalThis.Node = prevNode;
+    }
   });
 });
 

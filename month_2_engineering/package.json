@@ -1,6 +1,6 @@
 {
   "name": "ai-transparency-validator",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Client-side provenance extraction and EU AI Act Article 50 transparency validator for social media platforms.",
   "author": "Pratyay Mondal <p.mondal@student.thws.de>",
   "license": "MIT",

@@ -36,10 +36,10 @@ All Wave 2 telemetry and outputs are isolated from Wave 1:
 - **Wave 2 (Expanded Post-Dec 2 Audit, `v1.1-detection`):** `month_3_evaluation/raw_logs_v1_1_post_dec2/` → `month_3_evaluation/results_v1_1_post_dec2/` ($N = 1,272$ live)
 
 Detailed per-platform Wave 2 tables and 300-DPI figures are compiled in:
-- [`EMPIRICAL_SUMMARY.md`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results_v1_1_post_dec2/EMPIRICAL_SUMMARY.md)
-- [`fig1_verdict_distribution.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results_v1_1_post_dec2/fig1_verdict_distribution.png)
-- [`fig2_token_length_deadzone.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results_v1_1_post_dec2/fig2_token_length_deadzone.png)
-- [`fig3_processing_latency.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results_v1_1_post_dec2/fig3_processing_latency.png)
+- [`EMPIRICAL_SUMMARY.md`](../month_3_evaluation/results_v1_1_post_dec2/EMPIRICAL_SUMMARY.md)
+- [`fig1_verdict_distribution.png`](../month_3_evaluation/results_v1_1_post_dec2/fig1_verdict_distribution.png)
+- [`fig2_token_length_deadzone.png`](../month_3_evaluation/results_v1_1_post_dec2/fig2_token_length_deadzone.png)
+- [`fig3_processing_latency.png`](../month_3_evaluation/results_v1_1_post_dec2/fig3_processing_latency.png)
 
 ---
 

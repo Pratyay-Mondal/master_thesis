@@ -120,8 +120,8 @@ test('Web Components: <ai-transparency-badge> & <ai-audit-drawer> Structure (FR-
     assert.ok(fakeShadow.innerHTML.includes('👁️ Art. 50(5) · Clear User Visibility'));
     assert.ok(fakeShadow.innerHTML.includes("font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;"));
     assert.ok(fakeShadow.innerHTML.includes('All 4 Badge States (Legend)'));
-    assert.ok(fakeShadow.innerHTML.includes('AI Label (No Proof)'));
-    assert.ok(fakeShadow.innerHTML.includes('Unlabeled AI'));
+    assert.ok(fakeShadow.innerHTML.includes('AI Label · No Proof'));
+    assert.ok(fakeShadow.innerHTML.includes('AI Found · No Label'));
     assert.ok(fakeShadow.innerHTML.includes('▶'));
     assert.ok(fakeShadow.innerHTML.includes('https://artificialintelligenceact.eu/article/50/'));
     assert.ok(fakeShadow.innerHTML.includes('Read ↗'));
@@ -145,17 +145,19 @@ test('Web Components: <ai-transparency-badge> & <ai-audit-drawer> Structure (FR-
     assert.ok(legalIndex < techIndex, 'Legal Compliance Verdicts must appear at TOP, above Technical Diagnostics');
   });
 
-  await t.test('AiTransparencyBadge resolves simplified, jargon-free v1.2-ux pill labels and tooltips without raw stats', () => {
+  await t.test('AiTransparencyBadge resolves simplified, jargon-free v1.2.1-ux pill labels, tooltips, and natural aria-labels without raw stats', () => {
     const badge = new BadgeComponent();
 
-    // 1. Undisclosed AI: returns clean "Unlabeled AI" label without raw z-score
+    // 1. Undisclosed AI: returns clean "AI Found · No Label" label without raw z-score
     badge.complianceData = ComplianceEngine.evaluateCompliance(
       null,
       { status: 'WATERMARK_DETECTED', tokenCount: 75, zScore: 4.8, pValue: 0.000001, isWatermarked: true },
       false
     );
-    assert.equal(badge.resolvePillLabel('UNDISCLOSED_AI'), '🔴 Unlabeled AI');
+    assert.equal(badge.resolvePillLabel('UNDISCLOSED_AI'), '🔴 AI Found · No Label');
     assert.ok(badge.resolveTooltip('UNDISCLOSED_AI').includes('no visible disclosure label'));
+    assert.ok(badge.resolveAriaLabel('UNDISCLOSED_AI').startsWith('AI Found, No Label:'));
+    assert.ok(!badge.resolveAriaLabel('UNDISCLOSED_AI').includes('·'));
 
     // 2. Verified AI (C2PA): returns clean verified label
     badge.complianceData = ComplianceEngine.evaluateCompliance(
@@ -166,14 +168,16 @@ test('Web Components: <ai-transparency-badge> & <ai-audit-drawer> Structure (FR-
     assert.equal(badge.resolvePillLabel('VERIFIED'), '🟢 Verified AI');
     assert.ok(badge.resolveTooltip('VERIFIED').includes('C2PA'));
 
-    // 3. Platform Tagged: clean "AI Label (No Proof)" label
+    // 3. Platform Tagged: clean "AI Label · No Proof" label
     badge.complianceData = ComplianceEngine.evaluateCompliance(
       { c2paStatus: 'STRIPPED', platformLabel: true },
       null,
       true
     );
-    assert.equal(badge.resolvePillLabel('PLATFORM_TAGGED'), '🟡 AI Label (No Proof)');
+    assert.equal(badge.resolvePillLabel('PLATFORM_TAGGED'), '🟡 AI Label · No Proof');
     assert.ok(badge.resolveTooltip('PLATFORM_TAGGED').includes('no cryptographic metadata found'));
+    assert.ok(badge.resolveAriaLabel('PLATFORM_TAGGED').startsWith('AI Label, No Proof:'));
+    assert.ok(!badge.resolveAriaLabel('PLATFORM_TAGGED').includes('·'));
 
     // 4. Micro-span / Insufficient length: returns human-friendly "Unverifiable" without token count
     badge.complianceData = ComplianceEngine.evaluateCompliance(
@@ -184,7 +188,7 @@ test('Web Components: <ai-transparency-badge> & <ai-audit-drawer> Structure (FR-
     assert.equal(badge.resolvePillLabel('NO_SIGNAL'), '⚪ Unverifiable');
     assert.ok(badge.resolveTooltip('NO_SIGNAL').includes('does not mean human-made'));
 
-    // 5. Fallback UIInjector Shadow DOM renderer stays in sync with v1.2-ux labels & tooltips
+    // 5. Fallback UIInjector Shadow DOM renderer stays in sync with v1.2.1-ux labels, tooltips & aria-labels
     const fakeWrapper = { innerHTML: '', querySelector: () => null };
     const fakeShadow = { querySelector: () => null };
     UIInjector.renderComplianceBadge(
@@ -192,8 +196,9 @@ test('Web Components: <ai-transparency-badge> & <ai-audit-drawer> Structure (FR-
       fakeShadow,
       ComplianceEngine.evaluateCompliance({ c2paStatus: 'STRIPPED', platformLabel: true }, null, true)
     );
-    assert.ok(fakeWrapper.innerHTML.includes('🟡 AI Label (No Proof)'));
-    assert.ok(fakeWrapper.innerHTML.includes('title="AI Label (No Proof): Marked as AI by platform, but no cryptographic metadata found."'));
+    assert.ok(fakeWrapper.innerHTML.includes('🟡 AI Label · No Proof'));
+    assert.ok(fakeWrapper.innerHTML.includes('title="AI Label · No Proof: Marked as AI by platform, but no cryptographic metadata found."'));
+    assert.ok(fakeWrapper.innerHTML.includes('aria-label="AI Label, No Proof: Marked as AI by platform, but no cryptographic metadata found."'));
   });
 
   await t.test('ContentScriptCoordinator scans above-the-fold queued posts without scroll events', async () => {

@@ -406,11 +406,11 @@
           subtitle: 'Verified AI signal detected alongside a visible disclosure label.'
         },
         PLATFORM_TAGGED: {
-          label: '🟡 AI Label (No Proof)',
+          label: '🟡 AI Label · No Proof',
           subtitle: 'Marked as AI by platform, but no cryptographic metadata found.'
         },
         UNDISCLOSED_AI: {
-          label: '🔴 Unlabeled AI',
+          label: '🔴 AI Found · No Label',
           subtitle: 'Verified AI signal detected, but no visible disclosure label.'
         },
         NO_SIGNAL: {
@@ -876,8 +876,8 @@
               </summary>
               <div class="legend-content">
                 <div class="legend-row">🟢 <strong>Verified AI</strong> — Verified AI signal &amp; visible disclosure label.</div>
-                <div class="legend-row">🟡 <strong>AI Label (No Proof)</strong> — Marked as AI by platform, no cryptographic metadata found.</div>
-                <div class="legend-row">🔴 <strong>Unlabeled AI</strong> — Verified AI signal detected, no visible disclosure label.</div>
+                <div class="legend-row">🟡 <strong>AI Label · No Proof</strong> — Marked as AI by platform, no cryptographic metadata found.</div>
+                <div class="legend-row">🔴 <strong>AI Found · No Label</strong> — Verified AI signal detected, no visible disclosure label.</div>
                 <div class="legend-row">⚪ <strong>Unverifiable</strong> — No metadata or verifiable signal found (does not mean human-made).</div>
               </div>
             </details>

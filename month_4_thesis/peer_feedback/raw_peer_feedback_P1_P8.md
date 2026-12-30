@@ -111,3 +111,26 @@
 4. *The top-to-bottom layout (legal summary on top, technical details below) works well. — Yes, very good especially for old people.*
 5. *I would trust and use a tool like this on social media.  —  Yes, it is important to detect as after AI made significant progress it is difficult to understand in bare eyes.*
 - **Open feedback:**     The badges are easy to understand. However, At the very beginning **“**Platform tagged” and “Undisclosed AI” were a little difficult to understand but after they read the pop up, they understood.
+
+
+
+
+---
+
+**Retrospectively documented by author on 29 Dec 2026:**
+
+`P1`  25 December 2026 - verbal consent
+
+`P2`  26 December 2026 - verbal consent
+
+`P3`  12 December 2026 - verbal consent
+
+`P4`  13 December 2026 - verbal consent
+
+`P5`  18 December 2026 - verbal consent
+
+`P6`  17 December 2026 - verbal consent
+
+`P7`  23 December 2026 - verbal consent
+
+`P8`  23 December 2026 - verbal consent

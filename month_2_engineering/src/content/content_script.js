@@ -501,7 +501,7 @@
       if (textAudit?.isWatermarked && !hasNativeLabel) {
         return {
           status: 'UNLABELED_AI',
-          label: '🔴 Unlabeled AI',
+          label: '🔴 AI Found · No Label',
           details: combinedDetails
         };
       }
@@ -526,7 +526,7 @@
       if (hasNativeLabel || imageAudit?.platformLabel) {
         return {
           status: 'PLATFORM_TAG',
-          label: '🟡 AI Label (No Proof)',
+          label: '🟡 AI Label · No Proof',
           details: combinedDetails
         };
       }

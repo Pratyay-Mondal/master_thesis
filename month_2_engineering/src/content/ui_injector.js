@@ -35,7 +35,7 @@
     },
     PLATFORM_TAG: {
       key: 'PLATFORM_TAG',
-      label: '🟡 AI Label (No Proof)',
+      label: '🟡 AI Label · No Proof',
       bg: '#b43403',
       border: '#d97706',
       text: '#ffffff',
@@ -53,7 +53,7 @@
     },
     UNLABELED_AI: {
       key: 'UNLABELED_AI',
-      label: '🔴 Unlabeled AI',
+      label: '🔴 AI Found · No Label',
       bg: '#c81e1e',
       border: '#e02424',
       text: '#ffffff',
@@ -246,16 +246,18 @@
           glow: 'rgba(16, 185, 129, 0.45)'
         },
         PLATFORM_TAGGED: {
-          label: '🟡 AI Label (No Proof)',
-          tooltip: 'AI Label (No Proof): Marked as AI by platform, but no cryptographic metadata found.',
+          label: '🟡 AI Label · No Proof',
+          tooltip: 'AI Label · No Proof: Marked as AI by platform, but no cryptographic metadata found.',
+          ariaLabel: 'AI Label, No Proof: Marked as AI by platform, but no cryptographic metadata found.',
           bg: '#b45309',
           border: '#f59e0b',
           text: '#ffffff',
           glow: 'rgba(245, 158, 11, 0.45)'
         },
         UNDISCLOSED_AI: {
-          label: '🔴 Unlabeled AI',
-          tooltip: 'Unlabeled AI: Verified AI signal detected, but no visible disclosure label.',
+          label: '🔴 AI Found · No Label',
+          tooltip: 'AI Found · No Label: Verified AI signal detected, but no visible disclosure label.',
+          ariaLabel: 'AI Found, No Label: Verified AI signal detected, but no visible disclosure label.',
           bg: '#b91c1c',
           border: '#ef4444',
           text: '#ffffff',
@@ -283,7 +285,7 @@
       if (oldDrawer) oldDrawer.remove();
 
       badgeWrapper.innerHTML = `
-        <button class="ai-badge-pill" type="button" title="${this.escapeHtml(theme.tooltip)}" aria-label="${this.escapeHtml(theme.tooltip)}" aria-haspopup="dialog" style="
+        <button class="ai-badge-pill" type="button" title="${this.escapeHtml(theme.tooltip)}" aria-label="${this.escapeHtml(theme.ariaLabel || theme.tooltip)}" aria-haspopup="dialog" style="
           background: ${theme.bg};
           border: 1.5px solid ${theme.border};
           color: ${theme.text};
@@ -454,11 +456,11 @@
             subtitle: 'Verified AI signal detected alongside a visible disclosure label.'
           },
           PLATFORM_TAGGED: {
-            label: '🟡 AI Label (No Proof)',
+            label: '🟡 AI Label · No Proof',
             subtitle: 'Marked as AI by platform, but no cryptographic metadata found.'
           },
           UNDISCLOSED_AI: {
-            label: '🔴 Unlabeled AI',
+            label: '🔴 AI Found · No Label',
             subtitle: 'Verified AI signal detected, but no visible disclosure label.'
           },
           NO_SIGNAL: {
@@ -523,8 +525,8 @@
               </summary>
               <div class="legend-content">
                 <div class="legend-row">🟢 <strong>Verified AI</strong> — Verified AI signal &amp; visible disclosure label.</div>
-                <div class="legend-row">🟡 <strong>AI Label (No Proof)</strong> — Marked as AI by platform, no cryptographic metadata found.</div>
-                <div class="legend-row">🔴 <strong>Unlabeled AI</strong> — Verified AI signal detected, no visible disclosure label.</div>
+                <div class="legend-row">🟡 <strong>AI Label · No Proof</strong> — Marked as AI by platform, no cryptographic metadata found.</div>
+                <div class="legend-row">🔴 <strong>AI Found · No Label</strong> — Verified AI signal detected, no visible disclosure label.</div>
                 <div class="legend-row">⚪ <strong>Unverifiable</strong> — No metadata or verifiable signal found (does not mean human-made).</div>
               </div>
             </details>

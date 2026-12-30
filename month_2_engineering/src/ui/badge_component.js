@@ -60,18 +60,20 @@
       glow: 'rgba(16, 185, 129, 0.45)'
     },
     PLATFORM_TAGGED: {
-      label: '🟡 AI Label (No Proof)',
+      label: '🟡 AI Label · No Proof',
       subtitle: 'Marked as AI by platform, but no cryptographic metadata found.',
-      tooltip: 'AI Label (No Proof): Marked as AI by platform, but no cryptographic metadata found.',
+      tooltip: 'AI Label · No Proof: Marked as AI by platform, but no cryptographic metadata found.',
+      ariaLabel: 'AI Label, No Proof: Marked as AI by platform, but no cryptographic metadata found.',
       bg: '#b45309',
       border: '#f59e0b',
       text: '#ffffff',
       glow: 'rgba(245, 158, 11, 0.45)'
     },
     UNDISCLOSED_AI: {
-      label: '🔴 Unlabeled AI',
+      label: '🔴 AI Found · No Label',
       subtitle: 'Verified AI signal detected, but no visible disclosure label.',
-      tooltip: 'Unlabeled AI: Verified AI signal detected, but no visible disclosure label.',
+      tooltip: 'AI Found · No Label: Verified AI signal detected, but no visible disclosure label.',
+      ariaLabel: 'AI Found, No Label: Verified AI signal detected, but no visible disclosure label.',
       bg: '#b91c1c',
       border: '#ef4444',
       text: '#ffffff',
@@ -146,13 +148,13 @@
       if (!this._compliance) return base.label;
 
       if (stateKey === 'UNDISCLOSED_AI') {
-        return '🔴 Unlabeled AI';
+        return '🔴 AI Found · No Label';
       }
       if (stateKey === 'VERIFIED') {
         return '🟢 Verified AI';
       }
       if (stateKey === 'PLATFORM_TAGGED') {
-        return '🟡 AI Label (No Proof)';
+        return '🟡 AI Label · No Proof';
       }
       if (stateKey === 'NO_SIGNAL') {
         return '⚪ Unverifiable';
@@ -173,12 +175,21 @@
       return base.tooltip || base.subtitle || base.label;
     }
 
+    /**
+     * Resolves natural screen-reader phrasing (comma instead of middle dot).
+     */
+    resolveAriaLabel(stateKey) {
+      const base = PILL_THEMES[stateKey] || PILL_THEMES.NO_SIGNAL;
+      return base.ariaLabel || this.resolveTooltip(stateKey);
+    }
+
     render() {
       if (!this._shadow) return;
 
       const theme = PILL_THEMES[this._state] || PILL_THEMES.SCANNING;
       const pillLabel = this.resolvePillLabel(this._state);
       const pillTooltip = this.resolveTooltip(this._state);
+      const pillAriaLabel = this.resolveAriaLabel(this._state);
 
       this._shadow.innerHTML = `
         <style>
@@ -225,7 +236,7 @@
           }
         </style>
 
-        <button class="ai-pill-btn" type="button" title="${escapeHtml(pillTooltip)}" aria-label="${escapeHtml(pillTooltip)}" aria-haspopup="dialog" aria-expanded="false">
+        <button class="ai-pill-btn" type="button" title="${escapeHtml(pillTooltip)}" aria-label="${escapeHtml(pillAriaLabel)}" aria-haspopup="dialog" aria-expanded="false">
           <span>${escapeHtml(pillLabel)}</span>
         </button>
         <ai-audit-drawer></ai-audit-drawer>

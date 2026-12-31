@@ -1,6 +1,6 @@
 # Chapter 6: Conclusion, Limitations & Future Work
 
-> **Source Mapping:** [`month_4_thesis/THESIS_STRUCTURE_AND_MAPPING.md`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/THESIS_STRUCTURE_AND_MAPPING.md) (§2), [`month_4_thesis/DEFENSE_OUTLINE.md`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/DEFENSE_OUTLINE.md).
+> **Source Mapping:** [`month_4_thesis/THESIS_STRUCTURE_AND_MAPPING.md`](../month_4_thesis/THESIS_STRUCTURE_AND_MAPPING.md) (§2), [`month_4_thesis/DEFENSE_OUTLINE.md`](../month_4_thesis/DEFENSE_OUTLINE.md).
 
 ---
 

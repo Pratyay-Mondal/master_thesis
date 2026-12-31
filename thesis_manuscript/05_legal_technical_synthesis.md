@@ -1,6 +1,6 @@
 # Chapter 5: Legal-Technical Synthesis & Policy Recommendations
 
-> **Source Mapping:** [`month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md), [`documentation/MONTH_4_DOCUMENTATION.md`](file:///Users/pratyay/Documents/THWS/thesis/documentation/MONTH_4_DOCUMENTATION.md) (§2–§3).
+> **Source Mapping:** [`month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md`](../month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md), [`documentation/MONTH_4_DOCUMENTATION.md`](../documentation/MONTH_4_DOCUMENTATION.md) (§2–§3).
 
 ---
 

@@ -54,9 +54,9 @@
 
 ## List of Figures
 
-- **Figure 4.1:** Article 50 Verdict Distribution Across Meta Platforms ($N = 144$) — [`month_3_evaluation/results/fig1_verdict_distribution.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig1_verdict_distribution.png)
-- **Figure 4.2:** Caption Token Length Distribution & Watermarking Dead Zone by Platform — [`month_3_evaluation/results/fig2_token_length_deadzone.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig2_token_length_deadzone.png)
-- **Figure 4.3:** Client-Side Processing Latency by Platform vs. 200 ms Budget (`NFR-02`) — [`month_3_evaluation/results/fig3_processing_latency.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig3_processing_latency.png)
+- **Figure 4.1:** Article 50 Verdict Distribution Across Meta Platforms ($N = 144$) — [`month_3_evaluation/results/fig1_verdict_distribution.png`](../month_3_evaluation/results/fig1_verdict_distribution.png)
+- **Figure 4.2:** Caption Token Length Distribution & Watermarking Dead Zone by Platform — [`month_3_evaluation/results/fig2_token_length_deadzone.png`](../month_3_evaluation/results/fig2_token_length_deadzone.png)
+- **Figure 4.3:** Client-Side Processing Latency by Platform vs. 200 ms Budget (`NFR-02`) — [`month_3_evaluation/results/fig3_processing_latency.png`](../month_3_evaluation/results/fig3_processing_latency.png)
 
 ---
 

@@ -1,7 +1,7 @@
 # Chapter 1: Introduction
 
-> **Source Mapping:** [`documentation/MONTH_1_DOCUMENTATION.md`](file:///Users/pratyay/Documents/THWS/thesis/documentation/MONTH_1_DOCUMENTATION.md) (§1), [`documentation/MONTH_3_DOCUMENTATION.md`](file:///Users/pratyay/Documents/THWS/thesis/documentation/MONTH_3_DOCUMENTATION.md) (§1.1), [`month_4_thesis/THESIS_STRUCTURE_AND_MAPPING.md`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/THESIS_STRUCTURE_AND_MAPPING.md) (§2).  
-> **Citations:** See [`bibliography.bib`](file:///Users/pratyay/Documents/THWS/thesis/thesis_manuscript/bibliography.bib).
+> **Source Mapping:** [`documentation/MONTH_1_DOCUMENTATION.md`](../documentation/MONTH_1_DOCUMENTATION.md) (§1), [`documentation/MONTH_3_DOCUMENTATION.md`](../documentation/MONTH_3_DOCUMENTATION.md) (§1.1), [`month_4_thesis/THESIS_STRUCTURE_AND_MAPPING.md`](../month_4_thesis/THESIS_STRUCTURE_AND_MAPPING.md) (§2).  
+> **Citations:** See [`bibliography.bib`](bibliography.bib).
 
 ---
 

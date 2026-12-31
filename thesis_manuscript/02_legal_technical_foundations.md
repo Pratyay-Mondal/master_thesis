@@ -1,6 +1,6 @@
 # Chapter 2: Legal Foundations and Technical State of the Art
 
-> **Source Mapping:** [`documentation/MONTH_1_DOCUMENTATION.md`](file:///Users/pratyay/Documents/THWS/thesis/documentation/MONTH_1_DOCUMENTATION.md) (§2–§5), [`docs/month_1/art50_compliance_matrix.md`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/art50_compliance_matrix.md), [`docs/month_1/c2pa_vs_synthid_comparison.md`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/c2pa_vs_synthid_comparison.md), [`docs/month_1/legal_technical_crosswalk.md`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/legal_technical_crosswalk.md).
+> **Source Mapping:** [`documentation/MONTH_1_DOCUMENTATION.md`](../documentation/MONTH_1_DOCUMENTATION.md) (§2–§5), [`docs/month_1/art50_compliance_matrix.md`](../docs/month_1/art50_compliance_matrix.md), [`docs/month_1/c2pa_vs_synthid_comparison.md`](../docs/month_1/c2pa_vs_synthid_comparison.md), [`docs/month_1/legal_technical_crosswalk.md`](../docs/month_1/legal_technical_crosswalk.md).
 
 ---
 

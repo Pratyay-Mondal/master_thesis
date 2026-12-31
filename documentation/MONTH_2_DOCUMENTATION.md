@@ -33,11 +33,13 @@ Month 2 transitioned the theoretical frameworks and empirical findings of Month 
 Built as a Chromium-based browser extension under Google Chrome's modern **Manifest V3 (MV3)** architecture, the validator acts as a client-side verification and UI presentation layer. It actively audits the DOM of major social media platforms within the Meta ecosystem (**Facebook**, **Instagram**, and **WhatsApp Web**) as well as local evaluation testbeds.
 
 ### Primary Engineering Objectives Achieved
-1. **Multi-Signal Image Auditing (`FR-01`):** Combined client-side sub-millisecond binary JUMBF pre-scanning, WebAssembly C2PA manifest verification, and multi-lingual platform disclosure detection (`"AI info"`, `"KI-Info"`, `"Made with AI"`).
-2. **Privacy-Preserving Text Watermark Verification (`FR-02`):** Implemented client-side React DOM text normalization, BPE token estimation, character 2-gram Shannon entropy gating, and a GDPR Art. 5(1)(c) minimized evaluation pipeline for statistical text watermarking (SynthID-Text).
-3. **Deterministic Article 50 Compliance Engine (`FR-03`):** Developed a unified rule matrix mapping raw cryptographic and statistical signals directly to EU AI Act compliance verdicts for Art. 50(2) (Provider Marking), Art. 50(4) (Deployer Disclosure), and Art. 50(5) (User Visibility).
+1. **Multi-Signal Image Auditing (`FR-01`):** Combined client-side binary JUMBF header pre-scanning (`jumbf_scanner.js`, real APP11/`caBX`/UUID marker scan), a **presence-only JS fallback parser** (`WasmLoader.fallbackVerify()` — note that the Rust `c2pa_wasm` crate is uncompiled and no `.wasm` binary is packaged; see [`DETECTOR_CAPABILITY_AUDIT.md`](DETECTOR_CAPABILITY_AUDIT.md)), and multi-lingual platform disclosure detection (`"AI info"`, `"KI-Info"`, `"Made with AI"`).
+2. **Privacy-Preserving Text Watermark Pipeline Prototype (`FR-02`):** Implemented client-side React DOM text normalization, BPE token estimation, character 2-gram Shannon entropy gating, and a GDPR Art. 5(1)(c) minimized routing pipeline to a **local deterministic mock SynthID-Text gateway** (`background.js` FNV-1a + keyword-regex simulation; live proprietary Gemini/Claude detection requires private vendor keys/APIs).
+3. **Deterministic Article 50 Compliance Engine (`FR-03`):** Developed a unified rule matrix mapping upstream signals directly to EU AI Act compliance verdicts for Art. 50(2) (Provider Marking), Art. 50(4) (Deployer Disclosure), and Art. 50(5) (User Visibility).
 4. **Stakeholder-Centered Top-Layer Shadow DOM UI (`FR-04`):** Engineered custom Web Components (`<ai-transparency-badge>` and `<ai-audit-drawer>`) featuring an enlarged $440\text{px}$ panel, reversed information hierarchy (legal verdicts at the top, progressive technical diagnostics below), and plain-English regulatory explanations approved by academic supervision.
-5. **Deterministic Verification:** Validated across 75 automated unit tests ($100\%$ pass rate) and three multi-state mock testbeds (`facebook_mock.html`, `instagram_mock.html`, `whatsapp_mock.html`).
+5. **Deterministic Verification:** Validated across **`75/75` unit tests at the Month 2 `v1.0` baseline** (**`78/78` passing in final `v1.2.1-ux`**), three multi-state mock testbeds (`facebook_mock.html`, `instagram_mock.html`, `whatsapp_mock.html`), and a read-only adversarial capability audit (**`25/29` vectors passing** in [`DETECTOR_CAPABILITY_AUDIT.md`](DETECTOR_CAPABILITY_AUDIT.md)).
+
+> **[Historical `v1.0` Note]:** Sections below document the original Month 2 `v1.0` architecture (`Platform Tagged` / `Undisclosed AI` labels and initial regex). Subsequent updates are documented separately in [`WAVE_2_EMPIRICAL_ADDENDUM.md`](WAVE_2_EMPIRICAL_ADDENDUM.md) (`v1.1-detection` `"AI content"` regex) and [`PEER_FEEDBACK_DOCUMENTATION.md`](PEER_FEEDBACK_DOCUMENTATION.md) (`v1.2-ux` / `v1.2.1-ux` display labels `AI Label · No Proof` and `AI Found · No Label`).
 
 ---
 
@@ -82,7 +84,7 @@ The extension adheres strictly to the Chromium Manifest V3 service worker lifecy
 │                                                                        │
 │  • Cookie-Free Binary Fetching (credentials: 'omit')                   │
 │  • GDPR Data Minimisation Gateway (GDPR Art. 5(1)(c))                  │
-│  • Simulated SynthID-Text PRF Verification Endpoint                    │
+│  • Mock SynthID-Text Gateway (FNV-1a + keyword-regex simulation)       │
 └──────────────────┬──────────────────────────────────┬──────────────────┘
                    │ ArrayBuffer Bytes                │ { zScore, pValue }
                    ▼                                  ▼
@@ -122,7 +124,7 @@ month_2_engineering/
 ├── README.md                      # Quick-start documentation
 ├── month_2_engineering_plan.md    # Architectural specification
 ├── vite.config.js                 # Optional bundler configuration
-├── c2pa_wasm/                     # C2PA Rust-WebAssembly crate source
+├── c2pa_wasm/                     # Uncompiled Rust/C2PA crate source (no .wasm built; lib.rs skips validation_status())
 │   ├── Cargo.toml
 │   └── src/
 │       └── lib.rs
@@ -188,11 +190,12 @@ WhatsAppAdapter:  ['div.message-in', 'div.message-out', 'div[data-pre-plain-text
 ```
 
 #### Multilingual Platform Disclosure Parser
-Meta frequently shifts its disclosure taxonomy and localizes strings across European locales. The adapter inspects post headers, sub-headers, and ARIA labels against a comprehensive regex:
+Meta frequently shifts its disclosure taxonomy and localizes strings across European locales. In the Month 2 `v1.0` baseline, the adapter checked:
 ```javascript
 const META_AI_LABEL_REGEX = /\b(ai\s*info|made\s*with\s*ai|ki-info|mit\s*ki\s*erstellt|ai\s*label)\b/i;
 ```
-This safely identifies modern Meta labels while rejecting false-positive lookalikes (e.g., *"Hawaii info"* or *"Email info"*).
+*(In `v1.1-detection`, this was expanded to also match `"AI content"`, `"AI-generated"`, and `"KI-Inhalt(e)"`; see [`WAVE_2_EMPIRICAL_ADDENDUM.md`](WAVE_2_EMPIRICAL_ADDENDUM.md).)*  
+This avoids word-boundary lookalikes (e.g., *"Hawaii info"* or *"Email info"*); however, as documented in [`DETECTOR_CAPABILITY_AUDIT.md`](DETECTOR_CAPABILITY_AUDIT.md), `detectPlatformNativeLabel()` currently concatenates the **entire `postNode.innerText`** rather than header nodes alone, so organic body text containing `"AI info policy"` can trigger a false positive in principle.
 
 ---
 
@@ -210,9 +213,10 @@ Image Node Detected in Viewport
          ├─ JPEG: Scan for APP11 marker (0xFFEB) + JUMBF signature ('JP\0\0')
          └─ WebP / PNG: Scan for 'caBX' chunk in RIFF/PNG container
          │
-         ├── Found: Invoke Full C2PA WebAssembly Validator ──> Validates X.509 chain
-         │                                                      Returns VALID or INVALID
-         └── Not Found: JUMBF Negative (<1ms) ──> Record C2PA = STRIPPED
+         ├── Found: Invoke WasmLoader.verifyBuffer()
+         │          (Prototype: uncompiled c2pa_wasm -> falls back to presence-only
+         │           fallbackVerify(); NO X.509/ECDSA/SHA-256 verification executed)
+         └── Not Found: JUMBF Negative ──> Record C2PA = STRIPPED
          │
          ▼
 [Step 3: Platform Label Inspection] ──> Checks DOM for Meta's native "AI info"
@@ -221,11 +225,16 @@ Image Node Detected in Viewport
 [Output to Compliance Engine] ──> { c2paStatus: 'STRIPPED', platformLabel: true }
 ```
 
-#### Sub-Millisecond JUMBF Binary Scanner (`jumbf_scanner.js`)
-The binary pre-scanner inspects raw byte buffers directly in memory:
+#### Binary JUMBF Header Pre-Scanner (`jumbf_scanner.js`) & Prototype Verification Limits
+The binary pre-scanner inspects the first 64 KB of raw byte buffers directly in memory:
 - **JPEG Scanner:** Traverses JPEG segment headers. It checks for marker `0xFF 0xEB` (`APP11`), verifies length bytes, and matches the 4-byte JUMBF box identifier `0x4A 0x50 0x00 0x00` (`JP\0\0`).
-- **PNG/WebP Scanner:** Scans the chunk headers for the ASCII bytes `caBX` ($63\text{ }61\text{ }42\text{ }58$).
-- **Benchmark Performance:** Completes in under $0.2\text{ms}$ on standard image buffers, eliminating $99.8\%$ of unnecessary WASM parsing overhead on social media feeds.
+- **PNG/WebP Scanner:** Scans chunk headers for the ASCII bytes `caBX` ($63\text{ }61\text{ }42\text{ }58$).
+- **Performance & Scope:** Executes as a lightweight in-memory header scan on typical image buffers (no standalone microbenchmark log is archived for earlier `"<0.2ms"` / `"99.8%"` estimates). **Legacy metadata parsers (IPTC `DigitalSourceType`, XMP, EXIF, PNG `tEXt`/`iTXt`, MP4 `udta`) and video/audio auditing are not implemented.**
+- **Explicit WASM/C2PA Prototype Limitations ([`DETECTOR_CAPABILITY_AUDIT.md`](DETECTOR_CAPABILITY_AUDIT.md)):**
+  - `public/wasm/c2pa_wasm_bg.wasm` is **uncompiled / absent** from `month_2_engineering/`.
+  - `WasmLoader.initWasm()` is never called in `content_script.js`, and `wasm_loader.js:117` references an undefined `readWasmString()`.
+  - `c2pa_wasm/src/lib.rs:51` returns `status: "VALID"` without checking `reader.validation_status()`.
+  - Consequently, runtime calls execute `WasmLoader.fallbackVerify()`, which is **presence-only** (no ECDSA/COSE/X.509/SHA-256 signature verification) and returns `VALID` even on corrupted APP11 payloads.
 
 ---
 
@@ -234,7 +243,7 @@ The binary pre-scanner inspects raw byte buffers directly in memory:
 #### React DOM Caption Extraction (`text_extractor.js`)
 Social media platforms wrap caption text in deeply nested virtual DOM structures (e.g., Instagram's `span._a9zs`). Naive extraction results in duplicate string concatenation or captures UI chrome (handles, timestamps, "Follow" buttons).
 - **Node Filtering:** Strips elements matching `.caption-username`, `time`, `button`, and `[role="button"]`.
-- **Deduplication:** Traverses unique text leaves, stripping zero-width joiners (`\u200B`–`\u200D`, `\uFEFF`) and collapsing redundant whitespace.
+- **Deduplication & Unicode Scope:** Traverses unique text leaves, stripping zero-width/soft-hyphen characters (`\u200B`–`\u200D`, `\uFEFF`, `\u00AD`) for normalization and collapsing redundant whitespace. It does **not** flag zero-width characters as steganography, and **Unicode Tag Block characters (`U+E0000–U+E007F`) pass through untouched**.
 
 #### Length & Shannon Entropy Gating (`text_analyzer.js`)
 To protect against false-negative accusations on micro-spans ($T < 50$), the analyzer evaluates:
@@ -247,8 +256,8 @@ To protect against false-negative accusations on micro-spans ($T < 50$), the ana
 Under GDPR Article 5(1)(c) (*Data Minimisation*), sending browsing context or user metadata to external verification APIs is prohibited. The background service worker acts as a strict privacy proxy:
 - Strips session cookies, page URLs, author handles, and timestamps.
 - Dispatches strictly `{ text: sanitizedCaption }`.
-- Evaluates the text against the simulated SynthID-Text HMAC PRF, computing green token density, the one-proportion $z$-score, and the exact $p$-value:
-  $$z = \frac{2|s|_G - T}{\sqrt{T}}, \quad p = 1 - \Phi(z)$$
+- Evaluates the text via a **local deterministic mock gateway** (`evaluateMockSynthIdResponse` in `background.js`), using a 32-bit FNV-1a hash and keyword regex (`synthid`, `watermarked`, `generative diffusion`, `large language model`, etc.) — **NOT** a live HMAC PRF tournament scorer or vendor API. Live detection of proprietary **Google Gemini SynthID-Text** or **Anthropic Claude text watermarks** is cryptographically impossible client-side without vendor keys/APIs. Because the mock uses keyword matching, clean human text containing phrases like `"large language model"` triggers a mock false positive ($z > 3.0$; see [`DETECTOR_CAPABILITY_AUDIT.md`](DETECTOR_CAPABILITY_AUDIT.md)).
+  *(In theoretical SynthID-Text documentation, one-proportion scores follow $z = (2|s|_G - T)/\sqrt{T}$ and $p = 1 - \Phi(z)$.)*
 
 ---
 
@@ -265,7 +274,7 @@ Multimodal Input Signals:
 
 #### Deterministic Decision Rules & Plain-English Explanations
 
-| Statutory Provision | Condition Evaluated | Compliance Verdict | Plain-English Stakeholder Explanation |
+| Statutory Provision | Condition Evaluated | Compliance Verdict | Plain-English Stakeholder Explanation *(prototype message; driven by mock/fallback signals when `VALID` or `z > 3.0`)* |
 |:---|:---|:---:|:---|
 | **Art. 50(2)**<br>Provider Marking | C2PA `VALID` **or** Text $z > 3.00$ | **`COMPLIANT`** | *"This content includes a verified digital watermark or cryptographic signature embedded by the AI system that generated it."* |
 | **Art. 50(2)**<br>Provider Marking | C2PA `STRIPPED` / `INVALID` + Platform Label | **`NON_COMPLIANT`** | *"The platform labeled this as AI, but the original digital authenticity signature from the AI creator is missing or was stripped during upload."* |
@@ -335,7 +344,7 @@ The grey state was deliberately changed from `Micro-span` to `⚪ Unverifiable`.
 ## 4. Verification, Testing & Empirical Testbeds
 
 ### 4.1 Automated Unit Test Suite
-The extension includes 75 automated unit tests executed via the native Node.js test runner (`node --test tests/unit/*.test.js`):
+The extension shipped with **75/75 passing unit tests at the Month 2 `v1.0` baseline** (updated to **78/78 passing tests** in final `v1.2.1-ux` across 15 suites via `node --test tests/unit/*.test.js`). In addition, a standalone read-only adversarial capability audit ([`DETECTOR_CAPABILITY_AUDIT.md`](DETECTOR_CAPABILITY_AUDIT.md)) verifies **25/29 vectors** and documents all 4 real limitations honestly:
 
 ```bash
 npm --prefix month_2_engineering test

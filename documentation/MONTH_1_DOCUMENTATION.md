@@ -107,14 +107,14 @@ The Coalition for Content Provenance and Authenticity (C2PA) defines an open sta
 - **Cryptographic Binding:** Uses **hard binding** via `c2pa.hash.data`, where a SHA-256 hash is computed across the raw byte stream of the image payload (excluding the manifest box itself). If even a single byte of the image changes, the hash fails, invalidating the entire manifest chain.
 
 ### 3.2 Experimental Methodology & Testbed
-- **Test Asset Generator:** [`docs/month_1/scripts/create_test_asset.py`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/scripts/create_test_asset.py)
+- **Test Asset Generator:** [`docs/month_1/scripts/create_test_asset.py`](../docs/month_1/scripts/create_test_asset.py)
 - **Baseline Test Fixture:** `signed_test_image.jpg` ($3000 \times 2000\text{ px}$, $1.51\text{ MB}$, JPEG quality 95).
 - **Cryptographic Credentials:** Signed using ECDSA over NIST P-256 (ES256) with official CAI test X.509 certificate authority (`urn:c2pa:74ba62a9-efcd-4644-afce-35be9491e36f`).
 - **Assertion Set:** IPTC Digital Source Type (`c2pa.created`), AI generation claim (`c2pa.ai_info`), and SHA-256 byte-range hard hash (`c2pa.hash.data`).
 - **Inspection Engine:** `c2pa-python` v0.38.1 wrapping `c2pa-rs` v0.91.3.
 
 ### 3.3 The Meta Pipeline Stress Test Results
-The test suite [`docs/month_1/scripts/compression_stress_test.py`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/scripts/compression_stress_test.py) executed 11 pipeline simulations, recording exact byte transformations and manifest survival:
+The test suite [`docs/month_1/scripts/compression_stress_test.py`](../docs/month_1/scripts/compression_stress_test.py) executed 11 pipeline simulations, recording exact byte transformations and manifest survival:
 
 | Pipeline ID | Platform Simulation | Transcoding & Downscaling Applied | Input Bytes | Output Bytes | Byte $\Delta$ | C2PA Manifest | C2PA Signature |
 |:---|:---|:---|:---:|:---:|:---:|:---:|:---|
@@ -162,7 +162,7 @@ Detection requires zero knowledge of the original prompt or model weights. Given
 - **Statutory Decision Rule:** Reject $H_0 \iff z > 3.00$ ($p < 1.35 \times 10^{-3}$).
 
 ### 4.3 Robustness Battery Across 13 Social Media Transformations
-The test harness [`docs/month_1/scripts/text_robustness_test.py`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/scripts/text_robustness_test.py) evaluated watermark survivability across 13 distinct lexical, typographical, and structural transformations:
+The test harness [`docs/month_1/scripts/text_robustness_test.py`](../docs/month_1/scripts/text_robustness_test.py) evaluated watermark survivability across 13 distinct lexical, typographical, and structural transformations:
 
 | Condition Name | Applied Perturbation / Transformation | Scored $T$ | Green $\vert s \vert_G$ | Green Ratio $\hat{\gamma}$ | $z$-Score | $p$-Value | Regulatory Verdict ($z > 3.0$) |
 |:---|:---|:---:|:---:|:---:|:---:|:---:|:---|
@@ -202,7 +202,7 @@ Month 1 synthesized these empirical findings into a comprehensive cross-walk map
 
 ## 6. Pre-Architecture Requirements for Month 2 Tooling
 
-The Month 1 empirical and legal investigations directly parameterized the engineering specification [`docs/month_1/tool_requirements_v01.md`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/tool_requirements_v01.md):
+The Month 1 empirical and legal investigations directly parameterized the engineering specification [`docs/month_1/tool_requirements_v01.md`](../docs/month_1/tool_requirements_v01.md):
 
 ### 6.1 Functional Requirements (FR-01 to FR-04)
 - **`FR-01` (Multi-Modal Image Provenance):** The system must not assume C2PA presence. It must implement a multi-signal fallback pipeline: (1) C2PA manifest extraction, (2) sub-millisecond JUMBF pre-scanning, and (3) platform-native label parsing (`AI info`, `Made with AI`, `KI-Info`).
@@ -230,17 +230,17 @@ All Month 1 research deliverables, scripts, and datasets are organized within `d
 
 | File / Directory Path | Description | Deliverable ID |
 |:---|:---|:---:|
-| [`docs/month_1/art50_compliance_matrix.md`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/art50_compliance_matrix.md) | Full doctrinal mapping of Article 50 vs. platform gaps | D-1.2 |
-| [`docs/month_1/c2pa_analysis.md`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/c2pa_analysis.md) | Technical deep-dive into C2PA JUMBF specification | D-1.3 |
-| [`docs/month_1/c2pa_survival_tests.md`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/c2pa_survival_tests.md) | Complete empirical log of 11 C2PA compression pipelines | D-1.4 |
-| [`docs/month_1/synthid_text_analysis.md`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/synthid_text_analysis.md) | Mathematical analysis of PRF watermarking & tournament sampling | D-1.5 |
-| [`docs/month_1/perturbation_analysis.md`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/perturbation_analysis.md) | Robustness table across 13 social text transformations | D-1.6 |
-| [`docs/month_1/legal_technical_crosswalk.md`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/legal_technical_crosswalk.md) | Synthesis cross-walk linking legal duties to failure modes | D-1.7 |
-| [`docs/month_1/tool_requirements_v01.md`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/tool_requirements_v01.md) | Pre-architecture functional requirements specification v0.1 | D-1.8 |
-| [`docs/month_1/chapter2_outline.md`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/chapter2_outline.md) | Academic outline for Thesis Chapter 2 (State of the Art) | D-1.9 |
-| [`docs/month_1/bibliography.bib`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/bibliography.bib) | BibTeX database containing 45+ academic and legal citations | D-1.10 |
-| [`docs/month_1/scripts/`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/scripts/) | Python benchmark test harnesses and asset generators | D-1.11 |
-| [`docs/month_1/test_results/`](file:///Users/pratyay/Documents/THWS/thesis/docs/month_1/test_results/) | Raw JSON test execution reports and metric logs | D-1.12 |
+| [`docs/month_1/art50_compliance_matrix.md`](../docs/month_1/art50_compliance_matrix.md) | Full doctrinal mapping of Article 50 vs. platform gaps | D-1.2 |
+| [`docs/month_1/c2pa_analysis.md`](../docs/month_1/c2pa_analysis.md) | Technical deep-dive into C2PA JUMBF specification | D-1.3 |
+| [`docs/month_1/c2pa_survival_tests.md`](../docs/month_1/c2pa_survival_tests.md) | Complete empirical log of 11 C2PA compression pipelines | D-1.4 |
+| [`docs/month_1/synthid_text_analysis.md`](../docs/month_1/synthid_text_analysis.md) | Mathematical analysis of PRF watermarking & tournament sampling | D-1.5 |
+| [`docs/month_1/perturbation_analysis.md`](../docs/month_1/perturbation_analysis.md) | Robustness table across 13 social text transformations | D-1.6 |
+| [`docs/month_1/legal_technical_crosswalk.md`](../docs/month_1/legal_technical_crosswalk.md) | Synthesis cross-walk linking legal duties to failure modes | D-1.7 |
+| [`docs/month_1/tool_requirements_v01.md`](../docs/month_1/tool_requirements_v01.md) | Pre-architecture functional requirements specification v0.1 | D-1.8 |
+| [`docs/month_1/chapter2_outline.md`](../docs/month_1/chapter2_outline.md) | Academic outline for Thesis Chapter 2 (State of the Art) | D-1.9 |
+| [`docs/month_1/bibliography.bib`](../docs/month_1/bibliography.bib) | BibTeX database containing 45+ academic and legal citations | D-1.10 |
+| [`docs/month_1/scripts/`](../docs/month_1/scripts) | Python benchmark test harnesses and asset generators | D-1.11 |
+| [`docs/month_1/test_results/`](../docs/month_1/test_results) | Raw JSON test execution reports and metric logs | D-1.12 |
 
 ### 7.2 Reproduction Commands
 To reproduce the empirical benchmarks on a workstation with Python 3.10+:

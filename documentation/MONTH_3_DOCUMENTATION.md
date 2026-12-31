@@ -6,6 +6,8 @@
 **Supervisors:** Prof. Dr. Markus Oermann (Primary Supervisor), Prof. Dr. Ivan Yamshchikov (Secondary Supervisor)  
 **Execution Period:** Month 3 of Execution (Proposal Month 5: Empirical Robustness Testing & Benchmarking)  
 
+> **Scope & Version Note:** This manual documents the frozen **Wave 1 (`v1.0-thesis`, $N = 144$)** baseline. For the expanded post-2 December 2026 **Wave 2 (`v1.1-detection`, $N = 1,272$)** audit, see [`WAVE_2_EMPIRICAL_ADDENDUM.md`](WAVE_2_EMPIRICAL_ADDENDUM.md). Unit tests totaled **75/75** at the Month 2 `v1.0` baseline (**78/78** in final `v1.2.1-ux`; see [`DETECTOR_CAPABILITY_AUDIT.md`](DETECTOR_CAPABILITY_AUDIT.md)).
+
 ---
 
 ### Intellectual Property & Open Access License Notice
@@ -133,12 +135,12 @@ Under GDPR Article 5(1)(c) (*Data Minimisation*), processing must be limited to 
 - `platform` (`"facebook"` | `"instagram"` | `"whatsapp"`): Target platform context.
 - `isMock` (boolean): `true` for local mock evaluation pages; `false` for live platform feeds.
 - `postIndex` (integer): Sequential index of audited post in active session.
-- `c2paStatus` (`"VALID"` | `"STRIPPED"` | `"INVALID"` | `"NONE"`): Binary JUMBF/WASM result.
+- `c2paStatus` (`"VALID"` | `"STRIPPED"` | `"INVALID"` | `"NONE"`): Live `STRIPPED` / `NONE` findings come directly from the real binary `jumbf_scanner.js` header pre-scan; any mock-test `VALID` result used the presence-only JS fallback (`c2pa_wasm` is uncompiled; see [`DETECTOR_CAPABILITY_AUDIT.md`](DETECTOR_CAPABILITY_AUDIT.md)).
 - `platformLabel` (boolean): `true` if `"AI info"`, `"KI-Info"`, or `"Made with AI"` was detected.
 - `tokenCount` (integer): Estimated BPE token count of caption.
-- `entropyH2` (float | null): Character 2-gram Shannon conditional entropy (bits).
+- `entropyH2` (float | null): Character **bigram Shannon entropy $H_2$ (bits)**, distinct from conditional entropy $H_{\text{cond}} = H_2 - H_1$ (bits/char).
 - `entropyGated` (boolean): `true` if text was gated due to $T < 50$ tokens, bigram entropy $H_2 < 4.5$ bits, or conditional entropy $H_{\text{cond}} = H_2 - H_1 < 1.9$ bits/char.
-- `zScore` (float | null): One-proportion statistical watermark score from SynthID evaluation.
+- `zScore` (float | null): Simulated mock gateway score from `evaluateMockSynthIdResponse` (`background.js` FNV-1a + keyword-regex simulation). Live detection of proprietary Gemini/Claude watermarks requires private vendor keys/APIs.
 - `badgeVerdict` (`"VERIFIED"` | `"PLATFORM_TAGGED"` | `"UNDISCLOSED_AI"` | `"NO_SIGNAL"`): Visual pill state.
 - `art50_2`, `art50_4`, `art50_5` (`"COMPLIANT"` | `"NON_COMPLIANT"` | `"UNKNOWN"`): Statutory verdicts.
 - `processingTimeMs` (integer): End-to-end client-side audit duration in milliseconds.
@@ -169,7 +171,7 @@ Experiment A establishes baseline accuracy by testing the extension against 12 g
 Compiled directly from exported mock session telemetry via `month_3_evaluation/scripts/analyze_audit_logs.py`:
 
 **Total Ground-Truth Test Items Evaluated:** $N = 12$ test items across 3 mock platform layouts ($n = 4$ items each).  
-**Overall Classification Accuracy:** $100.0\%$ (Macro Precision: $1.0000$, Macro Recall: $1.0000$, Macro $F_1$: $1.0000$).
+**Overall Classification Accuracy:** $100.0\%$ (Macro Precision: $1.0000$, Macro Recall: $1.0000$, Macro $F_1$: $1.0000$). *(Note: `Macro F1 = 1.0000` measures deterministic state-routing accuracy over local mock/presence-only fixtures, **not** live cryptographic signature or proprietary vendor watermark verification.)*
 
 #### Confusion Matrix (Actual vs. Predicted)
 
@@ -248,9 +250,9 @@ Compiled from $N = 144$ real-world posts/messages across the Meta ecosystem:
 
 ### 5.6 Publication-Grade Figures for Chapter 4
 Three publication-grade 300-DPI figures were rendered directly by `month_3_evaluation/scripts/analyze_audit_logs.py`:
-1. [`fig1_verdict_distribution.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig1_verdict_distribution.png): Multi-platform stacked bar chart of Article 50 visual states across Facebook, Instagram, and WhatsApp Web.
-2. [`fig2_token_length_deadzone.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig2_token_length_deadzone.png): Caption token length distribution highlighting the $<50$ token watermarking dead zone.
-3. [`fig3_processing_latency.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig3_processing_latency.png): Grouped bar chart comparing Mean and $p_{95}$ processing latencies against the 200 ms budget (`NFR-02`).
+1. [`fig1_verdict_distribution.png`](../month_3_evaluation/results/fig1_verdict_distribution.png): Multi-platform stacked bar chart of Article 50 visual states across Facebook, Instagram, and WhatsApp Web.
+2. [`fig2_token_length_deadzone.png`](../month_3_evaluation/results/fig2_token_length_deadzone.png): Caption token length distribution highlighting the $<50$ token watermarking dead zone.
+3. [`fig3_processing_latency.png`](../month_3_evaluation/results/fig3_processing_latency.png): Grouped bar chart comparing Mean and $p_{95}$ processing latencies against the 200 ms budget (`NFR-02`).
 
 ---
 
@@ -261,14 +263,14 @@ All evaluation protocols, raw logs, analytical scripts, and empirical summaries 
 
 | File / Directory Path | Description | Deliverable ID |
 |:---|:---|:---:|
-| [`month_3_evaluation/EVALUATION_PROTOCOL.md`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/EVALUATION_PROTOCOL.md) | Formal two-part experimental protocol for Thesis Chapter 4 | D-3.1 |
-| [`month_3_evaluation/scripts/analyze_audit_logs.py`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/scripts/analyze_audit_logs.py) | Standalone evaluation engine computing metrics & Markdown reports | D-3.2 |
-| [`month_3_evaluation/raw_logs/`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/raw_logs/) | Target directory containing 6 raw session JSON telemetry logs ($N = 156$) | D-3.3 |
-| [`month_3_evaluation/results/`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/) | Generated empirical summary reports and visualization figures | D-3.4 |
-| [`month_3_evaluation/results/EMPIRICAL_SUMMARY.md`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/EMPIRICAL_SUMMARY.md) | Compiled Markdown report containing empirical tables for Chapter 4 | D-3.5 |
-| [`month_3_evaluation/results/fig1_verdict_distribution.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig1_verdict_distribution.png) | 300-DPI figure: Verdict distribution across platforms | D-3.6 |
-| [`month_3_evaluation/results/fig2_token_length_deadzone.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig2_token_length_deadzone.png) | 300-DPI figure: Token length distribution and watermarking dead zone | D-3.7 |
-| [`month_3_evaluation/results/fig3_processing_latency.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig3_processing_latency.png) | 300-DPI figure: Processing latency by platform vs. 200ms budget | D-3.8 |
+| [`month_3_evaluation/EVALUATION_PROTOCOL.md`](../month_3_evaluation/EVALUATION_PROTOCOL.md) | Formal two-part experimental protocol for Thesis Chapter 4 | D-3.1 |
+| [`month_3_evaluation/scripts/analyze_audit_logs.py`](../month_3_evaluation/scripts/analyze_audit_logs.py) | Standalone evaluation engine computing metrics & Markdown reports | D-3.2 |
+| [`month_3_evaluation/raw_logs/`](../month_3_evaluation/raw_logs) | Target directory containing 6 raw session JSON telemetry logs ($N = 156$) | D-3.3 |
+| [`month_3_evaluation/results/`](../month_3_evaluation/results) | Generated empirical summary reports and visualization figures | D-3.4 |
+| [`month_3_evaluation/results/EMPIRICAL_SUMMARY.md`](../month_3_evaluation/results/EMPIRICAL_SUMMARY.md) | Compiled Markdown report containing empirical tables for Chapter 4 | D-3.5 |
+| [`month_3_evaluation/results/fig1_verdict_distribution.png`](../month_3_evaluation/results/fig1_verdict_distribution.png) | 300-DPI figure: Verdict distribution across platforms | D-3.6 |
+| [`month_3_evaluation/results/fig2_token_length_deadzone.png`](../month_3_evaluation/results/fig2_token_length_deadzone.png) | 300-DPI figure: Token length distribution and watermarking dead zone | D-3.7 |
+| [`month_3_evaluation/results/fig3_processing_latency.png`](../month_3_evaluation/results/fig3_processing_latency.png) | 300-DPI figure: Processing latency by platform vs. 200ms budget | D-3.8 |
 
 ### 6.2 Reproduction Commands
 

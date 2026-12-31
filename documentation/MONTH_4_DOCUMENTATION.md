@@ -90,7 +90,7 @@ Recital 133 of the EU AI Act recognizes that watermarking obligations must accou
 
 ## 3. Targeted Stakeholder Advisory Framework (Chapter 5 Blueprint)
 
-Full operational details and regulatory timelines are codified in [`month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md):
+Full operational details and regulatory timelines are codified in [`month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md`](../month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md):
 
 1. **For AI Providers (Article 50(2)):**
    - **Mandatory Dual-Layer Architecture:** Embed both cryptographic container assertions (C2PA) and generative statistical watermarks (SynthID / distortion-free watermarking) into all synthetic outputs.
@@ -124,9 +124,9 @@ This master index provides a single, unified reference table mapping all code mo
 | **Chapter 3** (Verification) | `month_2_engineering/tests/unit/*.test.js` | `MONTH_2_DOCUMENTATION.md` (§4) | 75/75 passing unit tests across 15 suites in 5 test files (100% pass rate) | D-2.7 |
 | **Chapter 4** (Exp. A Benchmark) | `month_2_engineering/tests/mock_pages/`<br>`raw_logs/audit_log_*_mock.json` | `MONTH_3_DOCUMENTATION.md` (§4)<br>`results/EMPIRICAL_SUMMARY.md` (§2) | Controlled benchmark ($N=12$), Confusion Matrix, Macro $F_1 = 1.0000$ | D-3.5 |
 | **Chapter 4** (Exp. B Audit) | `month_3_evaluation/raw_logs/`<br>(32 FB, 38 IG, 74 WA logs) | `MONTH_3_DOCUMENTATION.md` (§5)<br>`results/EMPIRICAL_SUMMARY.md` (§3) | In-the-wild audit ($N=144$), 46/46 C2PA stripped, $75.69\%$ dead zone | D-3.5 |
-| **Chapter 4** (Figure 1) | [`results/fig1_verdict_distribution.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig1_verdict_distribution.png) | `MONTH_3_DOCUMENTATION.md` (§5.6) | 300-DPI stacked bar chart of Article 50 verdicts across Meta platforms | D-3.6 |
-| **Chapter 4** (Figure 2) | [`results/fig2_token_length_deadzone.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig2_token_length_deadzone.png) | `MONTH_3_DOCUMENTATION.md` (§5.6) | 300-DPI boxplot showing caption distributions and 50-token dead zone | D-3.7 |
-| **Chapter 4** (Figure 3) | [`results/fig3_processing_latency.png`](file:///Users/pratyay/Documents/THWS/thesis/month_3_evaluation/results/fig3_processing_latency.png) | `MONTH_3_DOCUMENTATION.md` (§5.6) | 300-DPI grouped bar chart verifying latency SLA ($50.86\text{ ms} < 200\text{ ms}$) | D-3.8 |
+| **Chapter 4** (Figure 1) | [`results/fig1_verdict_distribution.png`](../month_3_evaluation/results/fig1_verdict_distribution.png) | `MONTH_3_DOCUMENTATION.md` (§5.6) | 300-DPI stacked bar chart of Article 50 verdicts across Meta platforms | D-3.6 |
+| **Chapter 4** (Figure 2) | [`results/fig2_token_length_deadzone.png`](../month_3_evaluation/results/fig2_token_length_deadzone.png) | `MONTH_3_DOCUMENTATION.md` (§5.6) | 300-DPI boxplot showing caption distributions and 50-token dead zone | D-3.7 |
+| **Chapter 4** (Figure 3) | [`results/fig3_processing_latency.png`](../month_3_evaluation/results/fig3_processing_latency.png) | `MONTH_3_DOCUMENTATION.md` (§5.6) | 300-DPI grouped bar chart verifying latency SLA ($50.86\text{ ms} < 200\text{ ms}$) | D-3.8 |
 | **Chapter 5** (Policy & Reform) | `month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md` | `MONTH_4_DOCUMENTATION.md` (§2, §3) | Tripartite Advisory Framework, Code of Practice roadmap | D-4.1, D-4.2 |
 | **Chapter 6** (Conclusion) | `month_4_thesis/DEFENSE_OUTLINE.md` | `MONTH_4_DOCUMENTATION.md` (§5) | Thesis contributions, research limitations, future technical directions | D-4.3 |
 
@@ -149,9 +149,9 @@ To guarantee a seamless thesis submission and oral defense at THWS, this checkli
 - [x] **Balanced 50/50 Allocation:** Exact equilibrium between legal doctrinal analysis and computer science engineering across all thesis chapters.
 
 ### 5.3 Thesis Manuscript & Defense Readiness
-- [x] **Complete Chapter Blueprint:** All 6 chapters mapped from research question to empirical evidence in [`month_4_thesis/THESIS_STRUCTURE_AND_MAPPING.md`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/THESIS_STRUCTURE_AND_MAPPING.md).
-- [x] **Policy Framework Drafted:** Tripartite advisory framework codified in [`month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md).
-- [x] **Colloquium Presentation Structured:** 15-minute, 14-slide defense presentation with speaking notes and anticipated Q&A responses in [`month_4_thesis/DEFENSE_OUTLINE.md`](file:///Users/pratyay/Documents/THWS/thesis/month_4_thesis/DEFENSE_OUTLINE.md).
+- [x] **Complete Chapter Blueprint:** All 6 chapters mapped from research question to empirical evidence in [`month_4_thesis/THESIS_STRUCTURE_AND_MAPPING.md`](../month_4_thesis/THESIS_STRUCTURE_AND_MAPPING.md).
+- [x] **Policy Framework Drafted:** Tripartite advisory framework codified in [`month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md`](../month_4_thesis/POLICY_AND_ADVISORY_FRAMEWORK.md).
+- [x] **Colloquium Presentation Structured:** 15-minute, 14-slide defense presentation with speaking notes and anticipated Q&A responses in [`month_4_thesis/DEFENSE_OUTLINE.md`](../month_4_thesis/DEFENSE_OUTLINE.md).
 - [x] **Open Access Licensing:** All documentation files and empirical scripts published under the **CC BY-NC 4.0** license.
 
 ---
